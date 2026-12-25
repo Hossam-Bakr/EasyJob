@@ -164,7 +164,20 @@
     }
     
  }
- @media screen and (max-width:280px) {
+ @media screen and (max-width:767px) {
+    .job{
+        min-height: auto;
+        padding: 1rem;
+    }
+    .info{
+        flex-wrap: wrap;
+        gap: 0.35rem;
+    }
+    .job_name{
+        padding-right: 4.5rem;
+    }
+}
+@media screen and (max-width:280px) {
     .info{
         flex-wrap: wrap;
         margin: 0.625rem 0;

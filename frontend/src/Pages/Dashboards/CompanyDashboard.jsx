@@ -25,6 +25,7 @@ import noAvatar from "../../images/noLogo.jpg";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router-dom";
 import { getJobApplications, scheduleInterview } from "../../util/Http";
+import { getCompanyMediaUrl } from "../../util/apiConfig";
 
 const CompanyDashboard = () => {
   const [activeLink, setActiveLink] = useState("main");
@@ -52,7 +53,7 @@ const CompanyDashboard = () => {
 
   useEffect(() => {
     if (companyProfileData?.logo) {
-      const logoURL = `http://127.0.0.1:3000/companies/${companyProfileData.logo}`;
+      const logoURL = getCompanyMediaUrl(companyProfileData.logo);
       setProfileLogo(logoURL);
     }
   }, [companyProfileData]);

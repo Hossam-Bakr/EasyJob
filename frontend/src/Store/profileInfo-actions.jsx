@@ -1,6 +1,7 @@
 import axios from "axios";
 import { profileActions } from "./profileInfo-slice";
 import { showProfileActions } from "./showprofile-slice";
+import { API_BASE_URL } from "../util/apiConfig";
 
 const fetchProfileData = (token, role, isMyProfile, companyId) => {
   return async (dispatch) => {
@@ -11,7 +12,7 @@ const fetchProfileData = (token, role, isMyProfile, companyId) => {
 
           dispatch(showProfileActions.setIsMyProfile(true));
             res = await axios.get(
-            "http://127.0.0.1:3000/api/v1/companies/profile",
+            `${API_BASE_URL}companies/profile`,
             {
               headers: {
                 Authorization: `Bearer ${token}`,
@@ -24,7 +25,7 @@ const fetchProfileData = (token, role, isMyProfile, companyId) => {
           return res.data;
         } else {
           const res = await axios.get(
-            "http://127.0.0.1:3000/api/v1/users/profile",
+            `${API_BASE_URL}users/profile`,
             {
               headers: {
                 Authorization: `Bearer ${token}`,

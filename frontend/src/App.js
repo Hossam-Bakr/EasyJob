@@ -48,6 +48,9 @@ import JobApplicationFormModal from "./Components/Ui/JobApplicationFormModal";
 import PreviewMyJob from "./Pages/JobDetails/PreviewMyJob";
 import AddJobQuestions from "./Pages/PostAJob/AddJobQuestions";
 import PaymentSuccessful from "./Components/Ui/PaymentSuccessful";
+import ProtectedRoute from "./Components/Auth/ProtectedRoute";
+
+const queryClient = new QueryClient();
 
 const router = createBrowserRouter([
   {
@@ -57,36 +60,141 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <Home /> },
       { path: "company-home", element: <CompanyHome /> },
-      { path: "job-post", element: <PostAJob /> },
+      {
+        path: "job-post",
+        element: (
+          <ProtectedRoute allowedRoles={["company"]}>
+            <PostAJob />
+          </ProtectedRoute>
+        ),
+      },
       { path: "jobs", element: <Posts /> },
       { path: "job-details/:jobId", element: <JobDetails /> },
-      { path: "job-questions/:jobId", element: <AddJobQuestions /> },
+      {
+        path: "job-questions/:jobId",
+        element: (
+          <ProtectedRoute allowedRoles={["company"]}>
+            <AddJobQuestions />
+          </ProtectedRoute>
+        ),
+      },
       { path: "candidates", element: <Candidates /> },
       { path: "about", element: <About /> },
       { path: "categories", element: <Categories /> },
       { path: "contact", element: <ContactUs /> },
       { path: "companies", element: <Companies /> },
-      { path: "saved", element: <Saved /> },
-      { path: "applications", element: <Applications /> },
+      {
+        path: "saved",
+        element: (
+          <ProtectedRoute allowedRoles={["user"]}>
+            <Saved />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "applications",
+        element: (
+          <ProtectedRoute allowedRoles={["user"]}>
+            <Applications />
+          </ProtectedRoute>
+        ),
+      },
       { path: "packages", element: <CompanyPricing /> },
-      { path: "job-application-form/:jobId", element: <JobApplicationFormModal /> },
-      { path: "user-profile/:userId", element: <UserProfile /> },
+      {
+        path: "job-application-form/:jobId",
+        element: (
+          <ProtectedRoute allowedRoles={["user"]}>
+            <JobApplicationFormModal />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "user-profile/:userId",
+        element: (
+          <ProtectedRoute allowedRoles={["user"]}>
+            <UserProfile />
+          </ProtectedRoute>
+        ),
+      },
       { path: "userProfile/:userId", element: <VisiteEmployeeProfile /> },
-      { path: "user-info", element: <UserInfo /> },
-      { path: "user-account-setting", element: <UserAccountSetting /> },
-      { path: "company-profile/:companyId", element: <CompanyProfile /> },
+      {
+        path: "user-info",
+        element: (
+          <ProtectedRoute allowedRoles={["user"]}>
+            <UserInfo />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "user-account-setting",
+        element: (
+          <ProtectedRoute allowedRoles={["user"]}>
+            <UserAccountSetting />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "company-profile/:companyId",
+        element: (
+          <ProtectedRoute allowedRoles={["company"]}>
+            <CompanyProfile />
+          </ProtectedRoute>
+        ),
+      },
       { path: "companyProfile/:companyId", element: < VisitCompanyProfile/> },
-      { path: "company-info", element: <CompanyInfo /> },
-      { path: "company-dashboard/:companyId", element: <CompanyDashboard /> },
-      { path: "stages/:jobId", element: <JobStagesBoard /> },
-      { path: "preview-job/:jobId", element: <PreviewMyJob /> },
-      { path: "company-account-setting", element: <CompanyAccountSetting /> },
+      {
+        path: "company-info",
+        element: (
+          <ProtectedRoute allowedRoles={["company"]}>
+            <CompanyInfo />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "company-dashboard/:companyId",
+        element: (
+          <ProtectedRoute allowedRoles={["company"]}>
+            <CompanyDashboard />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "stages/:jobId",
+        element: (
+          <ProtectedRoute allowedRoles={["company"]}>
+            <JobStagesBoard />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "preview-job/:jobId",
+        element: (
+          <ProtectedRoute allowedRoles={["company"]}>
+            <PreviewMyJob />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "company-account-setting",
+        element: (
+          <ProtectedRoute allowedRoles={["company"]}>
+            <CompanyAccountSetting />
+          </ProtectedRoute>
+        ),
+      },
       { path: "login", element: <Login /> },
       { path: "forget-password", element: <ForgetPassword /> },
       { path: "user-register", element: <Register /> },
       { path: "company-register", element: <CompanyRegister /> },
       { path: "test", element: <MyTest /> },
-      { path: "super", element: <SuperAdminDashboard /> },
+      {
+        path: "super",
+        element: (
+          <ProtectedRoute allowedRoles={["admin"]}>
+            <SuperAdminDashboard />
+          </ProtectedRoute>
+        ),
+      },
       { path: "PaymentSuccessful", element: <PaymentSuccessful /> },
       { path: "*", element: <NotFound /> },
     ],
@@ -144,7 +252,6 @@ function App() {
     dispatch(getisLoginState());
   }, [dispatch]);
 
-  const queryClient = new QueryClient();
   return (
     <QueryClientProvider client={queryClient}>
       <RouterProvider router={router} />

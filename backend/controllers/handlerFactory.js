@@ -118,7 +118,31 @@ exports.getAll = (Model, include = null, overrideFields = null) =>
         );
     }
 
-    const attributes = fields ? fields.split(",") : undefined;
+    const sensitiveFields = [
+      "password",
+      "passwordResetCode",
+      "passwordResetExpire",
+      "passwordResetVerified",
+      "stripeCustomerId",
+      "stripeSubscriptionId",
+    ].filter((field) => Model.rawAttributes[field]);
+
+    let attributes;
+    if (fields) {
+      attributes = fields
+        .split(",")
+        .map((field) => field.trim())
+        .filter(
+          (field) => Model.rawAttributes[field] && !sensitiveFields.includes(field)
+        );
+    } else if (overrideFields) {
+      attributes = overrideFields
+        .split(",")
+        .map((field) => field.trim())
+        .filter((field) => Model.rawAttributes[field]);
+    } else if (sensitiveFields.length) {
+      attributes = { exclude: sensitiveFields };
+    }
 
     // Fetch data and count simultaneously
     const [docs, documentsCount] = await Promise.all([

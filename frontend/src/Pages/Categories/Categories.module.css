@@ -61,3 +61,14 @@
 .active_link{
     background-color: var(--vanilla);
 }
+
+@media screen and (max-width:767px) {
+    .filter_indusrty{
+        margin-bottom: 1.25rem;
+    }
+    .category_container h4,
+    .filter_indusrty h4,
+    .industry_name{
+        font-size: 1.25rem;
+    }
+}

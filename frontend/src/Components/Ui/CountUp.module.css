@@ -19,3 +19,15 @@
     font-size: 18px;
     color: var(--dark_white);
 }
+
+@media screen and (max-width:768px) {
+    .countUp_icon{
+        font-size: 2rem;
+    }
+    .countUp_container h3{
+        font-size: 2rem;
+    }
+    .countUp_container p{
+        font-size: 0.95rem;
+    }
+}

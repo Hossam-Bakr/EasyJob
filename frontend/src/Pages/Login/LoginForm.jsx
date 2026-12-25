@@ -7,6 +7,7 @@ import InputErrorMessage from "../../Components/Ui/InputErrorMessage";
 import styles from "./LoginForm.module.css";
 import SignWithGoogle from "../../Components/Ui/SignWithGoogle";
 import signFormsHandler from "../../util/Http";
+import { getGoogleAuthUrl } from "../../util/apiConfig";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBuilding, faUser, faYinYang } from "@fortawesome/free-solid-svg-icons";
 import { useDispatch } from "react-redux";
@@ -191,7 +192,7 @@ const LoginForm = () => {
             <div className={`${styles.login_google} ${isUser?'':styles.hidden_google_login}`}>
               <span className="or_span">or</span>
               <a
-                href="http://localhost:3000/api/v1/auth/google"
+                href={getGoogleAuthUrl()}
                 rel="noreferrer"
                 // target="_blank"
               >

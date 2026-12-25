@@ -1,15 +1,23 @@
 const path = require("path");
+const fs = require("fs");
 const express = require("express");
-const dotenv = require("dotenv");
 const morgan = require("morgan");
 const cors = require("cors");
 const compression = require("compression");
 const rateLimit = require("express-rate-limit");
 const helmet = require("helmet");
-const xss = require("xss-clean");
+const sanitizeRequest = require("./utils/sanitizeInput");
 const hpp = require("hpp");
+const loadEnv = require("./config/loadEnv");
 
-dotenv.config({ path: "config.env" });
+loadEnv();
+
+["uploads", "uploads/users", "uploads/companies", "uploads/admin"].forEach(
+  (dir) => {
+    fs.mkdirSync(path.join(__dirname, dir), { recursive: true });
+  }
+);
+
 const ApiError = require("./utils/ApiError");
 const globalErrorHandler = require("./controllers/errorController");
 const sequelize = require("./config/database");
@@ -20,12 +28,46 @@ const passport = require("passport");
 require("./utils/Passport");
 
 const app = express();
+app.set("trust proxy", 1);
 
-app.use(helmet());
+const normalizeOrigin = (origin) => origin.trim().replace(/\/$/, "");
+
+const allowedOrigins = new Set(
+  [
+    process.env.CLIENT_URL,
+    process.env.CORS_ORIGINS,
+    "http://localhost:3001",
+    "http://127.0.0.1:3001",
+  ]
+    .filter(Boolean)
+    .flatMap((value) => value.split(","))
+    .map(normalizeOrigin)
+);
+
+const corsOptions = {
+  origin(origin, callback) {
+    if (!origin) {
+      return callback(null, true);
+    }
+
+    if (allowedOrigins.has(normalizeOrigin(origin))) {
+      return callback(null, true);
+    }
+
+    return callback(null, false);
+  },
+  credentials: true,
+};
+
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: "cross-origin" },
+  })
+);
 
 app.use(
   session({
-    secret: "easyJob",
+    secret: process.env.SESSION_SECRET || process.env.JWT_SECRET || "easyJob",
     resave: false,
     saveUninitialized: false,
     cookie: { maxAge: 24 * 60 * 60 * 1000 },
@@ -35,14 +77,14 @@ app.use(
 app.use(passport.initialize());
 app.use(passport.session());
 
-app.use(cors());
-app.options("*", cors());
+app.use(cors(corsOptions));
+app.options("*", cors(corsOptions));
 
 // limit requests from same IP
 const limiter = rateLimit({
-  max: 100,
-  windowMs: 60 * 60 * 1000,
-  message: "Too many requests from this IP, Please try again in an hour!",
+  max: 1000,
+  windowMs: 15 * 60 * 1000,
+  message: "Too many requests from this IP, please try again later.",
 });
 app.use("/api", limiter);
 
@@ -59,8 +101,8 @@ app.use(express.static(path.join(__dirname, "uploads")));
 if (process.env.NODE_ENV === "development") {
   app.use(morgan("dev"));
 }
-// Data sanitization against XSS
-app.use(xss());
+// Data sanitization against XSS. Job requirements keep safe TinyMCE HTML.
+app.use(sanitizeRequest);
 
 // Prevent parameter pollution:
 app.use(
@@ -85,12 +127,18 @@ app.all("*", (req, res, next) => {
 
 app.use(globalErrorHandler);
 
+let server;
+
 process.on("unhandledRejection", (err) => {
   console.log("UNHANDLED REJECTION! 💥 Shutting down...");
   console.log(err.name, err.message);
-  server.close(() => {
+  if (server) {
+    server.close(() => {
+      process.exit(1);
+    });
+  } else {
     process.exit(1);
-  });
+  }
 });
 
 defineDBRelationships();
@@ -101,10 +149,12 @@ sequelize
   .sync()
   // .sync({ force: true })
   .then(() => {
-    app.listen(PORT, () => {
+    server = app.listen(PORT, () => {
       console.log(`App running on port ${PORT}`);
     });
   })
   .catch((error) => {
     console.error("Unable to connect to the database:\n", error);
   });
+
+module.exports = app;

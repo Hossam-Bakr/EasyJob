@@ -31,6 +31,7 @@ import SkillBox from "./SkillBox";
 import LanguageBox from "./LanguageBox";
 import CertificateBox from "./CertificateBox";
 import MainButton from "./MainButton";
+import { getClientUrl } from "../../util/apiConfig";
 
 const ProfileSections = ({
   phone,
@@ -143,7 +144,7 @@ const ProfileSections = ({
                       <span className={styles.info_tail_li_title}>
                         Profile url:
                       </span>
-                      <span>http://localhost:3001/user-profile/{url}</span>
+                      <span>{getClientUrl(`/user-profile/${url}`)}</span>
                     </li>
                     {birthDate && (
                       <li className={styles.info_tail_li}>

@@ -1,6 +1,8 @@
 .super_container{
     margin: 50px;
     margin-left: 0;
+    max-width: 100%;
+    overflow-x: hidden;
 }
 .side_bar{
     background-color: rgba(2, 20, 44, 0.831);
@@ -29,6 +31,18 @@
     margin: 3.125rem 0;
     padding: 1.25rem 0.625rem;
     border-radius: 5px;
+}
+
+@media screen and (max-width:768px) {
+    .super_container{
+        margin: 1rem 0.5rem;
+    }
+    .content_pages{
+        padding: 0.75rem;
+    }
+    .category_container{
+        padding-inline: 0.5rem;
+    }
 }
 
 @media screen and (max-width:384px) {

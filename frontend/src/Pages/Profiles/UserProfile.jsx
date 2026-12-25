@@ -6,6 +6,7 @@ import ProfileSections from "../../Components/Ui/ProfileSections";
 import { useSelector } from "react-redux";
 import Loading from "../../Components/Ui/Loading";
 import { useParams } from "react-router-dom";
+import { getUserMediaUrl } from "../../util/apiConfig";
 
 const UserProfile = () => {
   const userProfileData = useSelector((state) => state.profileInfo.data);
@@ -16,12 +17,12 @@ const UserProfile = () => {
 
   useEffect(() => {
     if (userProfileData?.coverPhoto) {
-      const coverPhotoURL = `http://127.0.0.1:3000/users/${userProfileData.coverPhoto}`;
+      const coverPhotoURL = getUserMediaUrl(userProfileData.coverPhoto);
       setProfileCover(coverPhotoURL);
     }
 
     if (userProfileData?.avatar) {
-      const avatarURL = `http://127.0.0.1:3000/users/${userProfileData.avatar}`;
+      const avatarURL = getUserMediaUrl(userProfileData.avatar);
       setProfileAvatar(avatarURL);
     }
   }, [userProfileData]);

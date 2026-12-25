@@ -441,10 +441,14 @@ exports.applyForJobValidator = [
     .trim(),
 
   check("answers")
-    .notEmpty()
-    .isArray({ min: 1 })
-    .withMessage("Answers must be an array of at least 1 answer object")
+    .optional({ values: "null" })
+    .isArray()
+    .withMessage("Answers must be an array of answer objects")
     .custom((value) => {
+      if (!value) {
+        return true;
+      }
+
       if (!value.every((answer) => typeof answer === "object")) {
         return Promise.reject("Answers must be an array of objects");
       }

@@ -11,6 +11,18 @@ const sendEmail = require("../utils/sendEmail");
 const createResetCodeMessage = require("../utils/createResetCodeMessage");
 const signToken = require("../utils/generateJWT");
 
+const sanitizeAccount = (account) => {
+  const data = account.toJSON();
+  delete data.password;
+  delete data.passwordResetCode;
+  delete data.passwordResetExpire;
+  delete data.passwordResetVerified;
+  delete data.stripeCustomerId;
+  delete data.stripeSubscriptionId;
+  delete data.googleId;
+  return data;
+};
+
 exports.userSignup = catchAsync(async (req, res, next) => {
   const newUser = await User.create({
     firstName: req.body.firstName,
@@ -85,6 +97,11 @@ exports.Login = catchAsync(async (req, res, next) => {
   }
 
   const account = user || company;
+
+  if (account.active === false) {
+    return next(new ApiError("This account has been deactivated", 401));
+  }
+
   const isPasswordCorrect = await account.correctPassword(password);
 
   if (!isPasswordCorrect) {
@@ -97,10 +114,7 @@ exports.Login = catchAsync(async (req, res, next) => {
     status: "success",
     token,
     data: {
-      [user ? "user" : "company"]: {
-        ...account.toJSON(),
-        password: undefined,
-      },
+      [user ? "user" : "company"]: sanitizeAccount(account),
     },
   });
 });
@@ -210,7 +224,7 @@ exports.resetPassword = catchAsync(async (req, res, next) => {
   entity.passwordResetExpire = undefined;
   entity.passwordResetCode = undefined;
 
-  const token = generateJWT(entity.id);
+  const token = generateJWT(entity.email);
 
   await entity.save();
 
@@ -221,15 +235,15 @@ exports.resetPassword = catchAsync(async (req, res, next) => {
 exports.loginSuccessWithGoogle = catchAsync(async (req, res, next) => {
   if (req.user) {
     const user = req.user;
+    if (user.active === false) {
+      return next(new ApiError("This account has been deactivated", 401));
+    }
     const token = signToken(user.email);
     res.status(200).json({
       status: "success",
       token,
       data: {
-        user: {
-          ...user.toJSON(),
-          password: undefined,
-        },
+        user: sanitizeAccount(user),
       },
     });
   } else {
@@ -252,9 +266,11 @@ exports.logout = (req, res, next) => {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
       });
-      res.redirect(
-        process.env.LOGOUT_REDIRECT_URL || "http://localhost:3001/login"
+      const clientUrl = (process.env.CLIENT_URL || "http://localhost:3001").replace(
+        /\/$/,
+        ""
       );
+      res.redirect(process.env.LOGOUT_REDIRECT_URL || `${clientUrl}/login`);
     });
   });
 };
@@ -281,6 +297,11 @@ exports.protect = catchAsync(async (req, res, next) => {
 
   if (!user && !company)
     return next(new ApiError("This account does no longer exist.", 404));
+
+  const account = user || company;
+  if (account.active === false) {
+    return next(new ApiError("This account has been deactivated", 401));
+  }
 
   // Check if user(company) change his password after token created
   if (user) {

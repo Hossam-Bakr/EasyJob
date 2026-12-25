@@ -6,6 +6,7 @@ import { getUserProfile } from "../../util/Http";
 import { Link } from "react-router-dom";
 import InterviewModal from "./InterviewModal";
 import FloatingPopup from "./FloatingPopup";
+import { getUserMediaUrl } from "../../util/apiConfig";
 
 const ListedEmployees = ({ UserId, id, type, interview }) => {
   const token = JSON.parse(localStorage.getItem("token"));
@@ -26,7 +27,7 @@ const ListedEmployees = ({ UserId, id, type, interview }) => {
   useEffect(() => {
     if (data) {
       if (data?.data?.userProfile?.avatar) {
-        const profileAvatar = `http://127.0.0.1:3000/users/${data?.data?.userProfile?.avatar}`;
+        const profileAvatar = getUserMediaUrl(data?.data?.userProfile?.avatar);
         setProfilePic(profileAvatar);
       } else {
         setProfilePic(null);

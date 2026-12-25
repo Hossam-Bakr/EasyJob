@@ -23,7 +23,7 @@ exports.uploadUserProfileMedia = uploadMixOfImages([
   { name: "coverPhoto", maxCount: 1 },
 ]);
 
-exports.getUserProfile = catchAsync(async (req, res) => {
+exports.getUserProfile = catchAsync(async (req, res, next) => {
   const userProfile = await req.user.getUserProfile({
     include: [
       {
@@ -52,7 +52,7 @@ exports.getUserProfile = catchAsync(async (req, res) => {
   });
 });
 
-exports.getUserProfileById = catchAsync(async (req, res) => {
+exports.getUserProfileById = catchAsync(async (req, res, next) => {
   const user = await User.findByPk(req.params.id);
 
   if (!user) {
@@ -87,7 +87,7 @@ exports.getUserProfileById = catchAsync(async (req, res) => {
   });
 });
 
-exports.updateUserProfileMedia = catchAsync(async (req, res) => {
+exports.updateUserProfileMedia = catchAsync(async (req, res, next) => {
   const userProfile = await req.user.getUserProfile();
 
   if (!userProfile.avatar && !req.files.avatar) {
@@ -142,7 +142,7 @@ exports.updateUserProfileMedia = catchAsync(async (req, res) => {
   });
 });
 
-exports.updateUserInfo = catchAsync(async (req, res) => {
+exports.updateUserInfo = catchAsync(async (req, res, next) => {
   const userProfile = await req.user.getUserProfile();
 
   const expectedFields = [
@@ -188,7 +188,7 @@ exports.updateUserInfo = catchAsync(async (req, res) => {
   });
 });
 
-exports.updateUserCareerInterests = catchAsync(async (req, res) => {
+exports.updateUserCareerInterests = catchAsync(async (req, res, next) => {
   const userProfile = await req.user.getUserProfile();
 
   const expectedFields = [
@@ -220,7 +220,7 @@ exports.updateUserCareerInterests = catchAsync(async (req, res) => {
 
 // Experience
 
-exports.updateTotalExperience = catchAsync(async (req, res) => {
+exports.updateTotalExperience = catchAsync(async (req, res, next) => {
   const userProfile = await req.user.getUserProfile();
 
   if (!req.body.totalYearsOfExperience) {
@@ -239,7 +239,7 @@ exports.updateTotalExperience = catchAsync(async (req, res) => {
   });
 });
 
-exports.addExperience = catchAsync(async (req, res) => {
+exports.addExperience = catchAsync(async (req, res, next) => {
   const userProfile = await req.user.getUserProfile();
 
   await userProfile.createExperience(req.body);
@@ -255,7 +255,7 @@ exports.addExperience = catchAsync(async (req, res) => {
   });
 });
 
-exports.updateExperience = catchAsync(async (req, res) => {
+exports.updateExperience = catchAsync(async (req, res, next) => {
   const userProfile = await req.user.getUserProfile();
 
   const experiences = await userProfile.getExperiences({
@@ -276,7 +276,7 @@ exports.updateExperience = catchAsync(async (req, res) => {
   });
 });
 
-exports.deleteExperience = catchAsync(async (req, res) => {
+exports.deleteExperience = catchAsync(async (req, res, next) => {
   const userProfile = await req.user.getUserProfile();
 
   const experiences = await userProfile.getExperiences({
@@ -297,7 +297,7 @@ exports.deleteExperience = catchAsync(async (req, res) => {
 
 // Education
 
-exports.updateEducationLevel = catchAsync(async (req, res) => {
+exports.updateEducationLevel = catchAsync(async (req, res, next) => {
   const userProfile = await req.user.getUserProfile();
 
   if (!req.body.educationLevel) {
@@ -316,7 +316,7 @@ exports.updateEducationLevel = catchAsync(async (req, res) => {
   });
 });
 
-exports.addEducation = catchAsync(async (req, res) => {
+exports.addEducation = catchAsync(async (req, res, next) => {
   const userProfile = await req.user.getUserProfile();
 
   await userProfile.createEducation(req.body);
@@ -332,7 +332,7 @@ exports.addEducation = catchAsync(async (req, res) => {
   });
 });
 
-exports.updateEducation = catchAsync(async (req, res) => {
+exports.updateEducation = catchAsync(async (req, res, next) => {
   const userProfile = await req.user.getUserProfile();
 
   const educations = await userProfile.getEducation({
@@ -353,7 +353,7 @@ exports.updateEducation = catchAsync(async (req, res) => {
   });
 });
 
-exports.deleteEducation = catchAsync(async (req, res) => {
+exports.deleteEducation = catchAsync(async (req, res, next) => {
   const userProfile = await req.user.getUserProfile();
 
   const educations = await userProfile.getEducation({
@@ -374,7 +374,7 @@ exports.deleteEducation = catchAsync(async (req, res) => {
 
 // Certification
 
-exports.addCertification = catchAsync(async (req, res) => {
+exports.addCertification = catchAsync(async (req, res, next) => {
   const userProfile = await req.user.getUserProfile();
 
   await userProfile.createCertification(req.body);
@@ -390,7 +390,7 @@ exports.addCertification = catchAsync(async (req, res) => {
   });
 });
 
-exports.updateCertification = catchAsync(async (req, res) => {
+exports.updateCertification = catchAsync(async (req, res, next) => {
   const userProfile = await req.user.getUserProfile();
 
   const certifications = await userProfile.getCertifications({
@@ -411,7 +411,7 @@ exports.updateCertification = catchAsync(async (req, res) => {
   });
 });
 
-exports.deleteCertification = catchAsync(async (req, res) => {
+exports.deleteCertification = catchAsync(async (req, res, next) => {
   const userProfile = await req.user.getUserProfile();
 
   const certifications = await userProfile.getCertifications({
@@ -432,7 +432,7 @@ exports.deleteCertification = catchAsync(async (req, res) => {
 
 // Language
 
-exports.addLanguage = catchAsync(async (req, res) => {
+exports.addLanguage = catchAsync(async (req, res, next) => {
   if (!req.body.language || !req.body.proficiency) {
     return next(new ApiError("Please provide language and proficiency", 400));
   }
@@ -460,7 +460,7 @@ exports.addLanguage = catchAsync(async (req, res) => {
   });
 });
 
-exports.updateLanguage = catchAsync(async (req, res) => {
+exports.updateLanguage = catchAsync(async (req, res, next) => {
   const userProfile = await req.user.getUserProfile();
 
   const languages = userProfile.languages || [];
@@ -486,7 +486,7 @@ exports.updateLanguage = catchAsync(async (req, res) => {
   });
 });
 
-exports.deleteLanguage = catchAsync(async (req, res) => {
+exports.deleteLanguage = catchAsync(async (req, res, next) => {
   const userProfile = await req.user.getUserProfile();
 
   const languages = userProfile.languages || [];
@@ -505,7 +505,7 @@ exports.deleteLanguage = catchAsync(async (req, res) => {
 
 // Online Presence
 
-exports.updateOnlinePresence = catchAsync(async (req, res) => {
+exports.updateOnlinePresence = catchAsync(async (req, res, next) => {
   const userProfile = await req.user.getUserProfile();
 
   for (const field in req.body) {
@@ -524,7 +524,7 @@ exports.updateOnlinePresence = catchAsync(async (req, res) => {
 
 // Interviews
 
-exports.getUserInterviews = catchAsync(async (req, res) => {
+exports.getUserInterviews = catchAsync(async (req, res, next) => {
   const interviews = await req.user.getInterviews({
     include: [
       {
@@ -548,14 +548,14 @@ exports.getUserInterviews = catchAsync(async (req, res) => {
 // Account
 
 // change password Of user
-exports.changePassword = catchAsync(async (req, res) => {
+exports.changePassword = catchAsync(async (req, res, next) => {
   const user = req.user;
   user.password = req.body.newPassword;
   await user.save();
   res.status(200).json({ status: "success", userData: user });
 });
 
-exports.deleteUserAccount = catchAsync(async (req, res) => {
+exports.deleteUserAccount = catchAsync(async (req, res, next) => {
   if (!req.user) {
     return next(new ApiError("User not found", 404));
   }

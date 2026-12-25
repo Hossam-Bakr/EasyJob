@@ -17,6 +17,7 @@ import { formatedTimeHandler } from "../logic/Logic";
 import { useDispatch, useSelector } from "react-redux";
 import { deleteSavedJobHandler, getSavedJobsHandler } from "../../Store/savedJobs-actions";
 import { useNavigate } from "react-router-dom";
+import { getCompanyMediaUrl } from "../../util/apiConfig";
 
 const JobItem = ({
   id,
@@ -55,7 +56,7 @@ const JobItem = ({
   useEffect(() => {
     setJobCompanyLogo(null)
       if (logo) {
-        const compLogo = `http://127.0.0.1:3000/companies/${logo}`;
+        const compLogo = getCompanyMediaUrl(logo);
         setJobCompanyLogo(compLogo);
       }
   }, [logo]);
@@ -161,6 +162,8 @@ const JobItem = ({
           <div className="text-end w-100">
             {formatType === "saved" ? (
               <ApplyBtn onClick={navigateToApplicationFormPage} formatType="white" text="Apply Now" />
+            ) : formatType === "applications" ? (
+              <ApplyBtn onClick={checkToNavigateJobDetails} formatType="white" text="View Job" />
             ) : (
               <ApplyBtn formatType="white" text="Cancel Request" />
             )}

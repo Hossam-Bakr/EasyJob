@@ -1,107 +1,67 @@
-import React from 'react'
-import SectionMainTitle from './../../Components/Ui/SectionMainTitle';
-import JobItem from '../../Components/Ui/JobItem';
-import MainBtnThree from './../../Components/Ui/MainBtnThree';
-import Container from 'react-bootstrap/Container';
-import Row from 'react-bootstrap/Row';
+import React from "react";
+import SectionMainTitle from "./../../Components/Ui/SectionMainTitle";
+import JobItem from "../../Components/Ui/JobItem";
+import Container from "react-bootstrap/Container";
+import Row from "react-bootstrap/Row";
+import { useSelector } from "react-redux";
+import { useQuery } from "@tanstack/react-query";
+import { getUserApplications } from "../../util/Http";
+import LoadingPlaceholders from "../../Components/Ui/LoadingPlaceholders";
+import NoDataBox from "../../Components/Ui/NoDataBox";
+import { Link } from "react-router-dom";
 
 const Applications = () => {
-  
-  const mySavedJobs = [
-    {
-      key: 1,
-      name: "huwawei",
-      jobTitle: "Call Center",
-      desc: " Lorem ipsum dolor sit, amet consectetur adipisicing elit. Enimlaudantium eaque harum expedita error autem soluta.",
-      logo: "L2",
-      full: true,
-      remote: true,
-      part: false,
-      freelance: false,
-      country:"Egypt",
-      city:"Cairo",
-      time: "5 min",
-    },
-    {
-      key: 2,
-      name: "Huwawei",
-      jobTitle: "Electrical Engineer",
-      desc: "Lorem ipsum dolor sit, amet consectetur adipisicing elit. Enimlaudantium eaque harum expedita error autem soluta.",
-      logo: "L2",
-      full: true,
-      remote: true,
-      part: false,
-      freelance: false,
-      country:"Egypt",
-      city:"Cairo",
-      time: "2 days",
-    },
-    {
-      key: 3,
-      name: "huwawei",
-      jobTitle: "Frontend React Developer",
-      desc: " Lorem ipsum dolor sit, amet consectetur adipisicing elit. Enimlaudantium eaque harum expedita error autem soluta.",
-      logo: "L2",
-      freelance: true,
-      full: true,
-      part: false,
-      remote: false,
-      country:"Egypt",
-      city:"Cairo",
-      time: "5 months",
-    },
-    {
-      key: 4,
-      name: "huwawei",
-      jobTitle: "Financial Advisor",
-      desc: " Lorem ipsum dolor sit, amet consectetur adipisicing elit. Enimlaudantium eaque harum expedita error autem soluta.",
-      logo: "L2",
-      part: true,
-      freelance: true,
-      remote: false,
-      full: false,
-      country:"Egypt",
-      city:"Cairo",
-      time: "2 years",
-    },
-  ];
+  const token = useSelector((state) => state.userInfo.token);
+
+  const { data, isFetching, isError } = useQuery({
+    queryKey: ["userApplications", token],
+    queryFn: () => getUserApplications(token),
+    enabled: Boolean(token),
+  });
+
+  const applications = data?.data?.jobs || [];
 
   return (
-    <Container className='my-5'>
-      <SectionMainTitle title="Manage Your Applications"/>
-      <div>
-          <Row className="mt-4">
-            {mySavedJobs.map((job) => {
-              return (
-                <JobItem
-                  key={job.key}
-                  name={job.name}
-                  jobTitle={job.jobTitle}
-                  desc={job.desc}
-                  logo={job.logo}
-                  full={job.full}
-                  remote={job.remote}
-                  part={job.part}
-                  freelance={job.freelance}
-                  time={job.time}
-                  grid={false}
-                  profile={true}
-                  country={job.country}
-                  city={job.city}
-                  type="applications"
-                />
-              );
-            })}
-
-            <div className="text-center">
-              <MainBtnThree text="Load More" />
-            </div>
-          </Row>
+    <Container className="my-5">
+      <SectionMainTitle title="Manage Your Applications" />
+      {isFetching ? (
+        <LoadingPlaceholders />
+      ) : isError ? (
+        <NoDataBox text="Could not load your applications. Please try again." />
+      ) : applications.length === 0 ? (
+        <div className="text-center my-5">
+          <p className="mini_word">
+            You have not applied to any jobs yet.{" "}
+            <Link className="special_main_color" to="/jobs">
+              Explore jobs
+            </Link>
+          </p>
         </div>
-
-
+      ) : (
+        <Row className="mt-4">
+          {applications.map((job) => (
+            <JobItem
+              key={job.Application?.id || job.id}
+              id={job.Application?.id}
+              jobId={job.id}
+              name={job.Company?.name}
+              jobTitle={job.title}
+              desc={job.description}
+              logo={job.Company?.CompanyProfile?.logo}
+              time={job.Application?.createdAt || job.createdAt}
+              grid={false}
+              profile={false}
+              country={job.country}
+              city={job.city}
+              workplace={job.workplace}
+              type={job.type}
+              formatType="applications"
+            />
+          ))}
+        </Row>
+      )}
     </Container>
-  )
-}
+  );
+};
 
-export default Applications
+export default Applications;

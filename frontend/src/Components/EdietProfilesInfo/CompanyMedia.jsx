@@ -11,6 +11,7 @@ import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
 import FloatingPopup from "../Ui/FloatingPopup";
 import fetchProfileData from "../../Store/profileInfo-actions";
+import { API_BASE_URL, getCompanyMediaUrl } from "../../util/apiConfig";
 
 const CompanyMedia = ({ logo, cover }) => {
   const [modalShow, setModalShow] = useState(false);
@@ -75,11 +76,11 @@ const CompanyMedia = ({ logo, cover }) => {
 
   useEffect(() => {
     if (companyProfileData?.coverPhoto) {
-      const profileCoverURL = `http://127.0.0.1:3000/companies/${companyProfileData.coverPhoto}`;
+      const profileCoverURL = getCompanyMediaUrl(companyProfileData.coverPhoto);
       setProfileCover(profileCoverURL);
     }
     if (companyProfileData?.logo) {
-      const profileLogoUrl = `http://127.0.0.1:3000/companies/${companyProfileData.logo}`;
+      const profileLogoUrl = getCompanyMediaUrl(companyProfileData.logo);
       setProfileLogo(profileLogoUrl);
     }
   }, [companyProfileData]);
@@ -94,7 +95,7 @@ const CompanyMedia = ({ logo, cover }) => {
 
       try {
         const response = await axios.patch(
-          "http://127.0.0.1:3000/api/v1/companies/profile/media",
+          `${API_BASE_URL}companies/profile/media`,
           formData,
           {
             headers: {

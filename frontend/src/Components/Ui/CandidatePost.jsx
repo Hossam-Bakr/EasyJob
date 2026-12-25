@@ -16,6 +16,7 @@ import {
   faLocationDot,
 } from "@fortawesome/free-solid-svg-icons";
 import { calculateAge } from "../logic/Logic";
+import { getUserMediaUrl } from "../../util/apiConfig";
 
 const CandidatePost = ({
   id,
@@ -45,7 +46,7 @@ const CandidatePost = ({
 
   useEffect(() => {
     if (avatar) {
-      const avatarURL = `http://127.0.0.1:3000/users/${avatar}`;
+      const avatarURL = getUserMediaUrl(avatar);
       setProfileAvatar(avatarURL);
     }
   }, [avatar]);

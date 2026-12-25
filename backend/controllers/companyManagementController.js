@@ -12,9 +12,19 @@ exports.searchCompanies = catchAsync(async (req, res, next) => {
   const companies = await Company.findAll({
     where: {
       [Op.or]: [
-        { name: { [Op.like]: `%${query}%` } },
-        { email: { [Op.like]: `%${query}%` } },
-        { id: { [Op.like]: `%${query}%` } },
+        { name: { [Op.like]: `%${query || ""}%` } },
+        { email: { [Op.like]: `%${query || ""}%` } },
+        { id: { [Op.like]: `%${query || ""}%` } },
+      ],
+    },
+    attributes: {
+      exclude: [
+        "password",
+        "passwordResetCode",
+        "passwordResetExpire",
+        "passwordResetVerified",
+        "stripeCustomerId",
+        "stripeSubscriptionId",
       ],
     },
     include: [
@@ -35,6 +45,16 @@ exports.searchCompanies = catchAsync(async (req, res, next) => {
 // View company profile
 exports.viewCompanyProfile = catchAsync(async (req, res, next) => {
   const company = await Company.findByPk(req.params.id, {
+    attributes: {
+      exclude: [
+        "password",
+        "passwordResetCode",
+        "passwordResetExpire",
+        "passwordResetVerified",
+        "stripeCustomerId",
+        "stripeSubscriptionId",
+      ],
+    },
     include: [
       {
         model: CompanyProfile

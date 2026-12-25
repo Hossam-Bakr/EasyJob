@@ -282,11 +282,11 @@ const MainNavbar = () => {
           )}
         </ul>
 
-        <div className="d-flex align-items-center ms-auto me-5">
+        <div className={`d-flex align-items-center ms-auto ${styles.nav_actions}`}>
           {isLogin ? (
             <>
               {role === "user" && (
-                <div className="me-4">
+                <div className={styles.notify_wrap}>
                   <Notifications />
                 </div>
               )}
@@ -297,11 +297,11 @@ const MainNavbar = () => {
                 <MainButton text="Login" />
               </Link>
               {changeContent ? (
-                <Link to={"/"} className={styles.sign_btn}>
+                <Link to={"/"} className={`${styles.sign_btn} ${styles.sign_btn_secondary}`}>
                   <MainButton type="white" text="Employee" />
                 </Link>
               ) : (
-                <Link to={"company-home"} className={styles.sign_btn}>
+                <Link to={"company-home"} className={`${styles.sign_btn} ${styles.sign_btn_secondary}`}>
                   <MainButton type="white" text="Company" />
                 </Link>
               )}
@@ -310,7 +310,7 @@ const MainNavbar = () => {
 
           <div
             onClick={onShow}
-            className={`${styles.burger_list} ${burger_list_color} d-flex justify-content-between flex-column mx-3`}
+            className={`${styles.burger_list} ${burger_list_color} mx-3`}
           >
             <span className={styles.half_line}></span>
             <span className={styles.full_line}></span>

@@ -79,7 +79,7 @@ const Categories = () => {
                 <SearchField />
               </div>
               <Row>
-                <Col sm={3}>
+                <Col xs={12} sm={3}>
                   <div className={styles.filter_indusrty}>
                     <h4>filter by Indusry</h4>
                     <ul>
@@ -113,7 +113,7 @@ const Categories = () => {
                     </ul>
                   </div>
                 </Col>
-                <Col sm={9}>
+                <Col xs={12} sm={9}>
                   <>
                     {!isLoading ? (
                       <>
@@ -139,7 +139,7 @@ const Categories = () => {
                                   ) : (
                                     <>
                                       {industry.Categories?.map((category) => (
-                                        <Col sm={6} md={4} key={category.id}>
+                                        <Col xs={12} sm={6} md={4} key={category.id}>
                                           <div className={styles.category_item}>
                                             <FontAwesomeIcon
                                               icon={faCaretRight}
@@ -177,7 +177,7 @@ const Categories = () => {
                                   ) : (
                                     <>
                                       {industry.Categories?.map((category) => (
-                                        <Col sm={6} md={4} key={category.id}>
+                                        <Col xs={12} sm={6} md={4} key={category.id}>
                                           <div className={styles.category_item}>
                                             <FontAwesomeIcon
                                               icon={faCaretRight}

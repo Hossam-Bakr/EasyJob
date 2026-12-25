@@ -148,12 +148,26 @@
 
 @media screen and (max-width:670px) {
     .main_container{
-        width: 90%;
+        width: 94%;
+        padding: 1.25rem 0.85rem;
+    }
+    .job_header{
+        align-items: flex-start;
+    }
+    .ourLocation{
+        height: 40vh;
+        margin: 1.5rem auto;
+    }
+    .skills_div{
+        padding: 1.25rem 0.75rem;
     }
 }
 @media screen and (max-width:435px) {
     .main_container{
         width: 96%;
+    }
+    .job_header{
+        flex-direction: column;
     }
     .header_caption h1{
         font-size: 1.25rem;
@@ -162,7 +176,13 @@
         font-size: 1rem;
     }
     .company_logo{
-        width: 9.375rem;
+        width: 5.5rem;
+        margin-right: 0;
+        margin-bottom: 0.75rem;
+    }
+    .name{
+        flex-wrap: wrap;
+        gap: 0.35rem;
     }
 }   
 

@@ -3,9 +3,10 @@
     padding-bottom: 0;
     color:  var(--font_color) !important;
     border-radius: 2.5rem 0 0 2.5rem;
+    max-width: 100%;
 }
 .logo{
-    width: 11.25rem;
+    width: min(11.25rem, 70vw);
 }
 .header{
     border-bottom: 0.0625rem solid #2b2b2b2f;

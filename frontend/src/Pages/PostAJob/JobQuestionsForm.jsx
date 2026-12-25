@@ -13,6 +13,7 @@ import { useSelector } from "react-redux";
 import { useQuery } from "@tanstack/react-query";
 import { getJobsDetails } from "../../util/Http";
 import AddQuestionModal from "../../Components/Ui/AddQuestionModal";
+import { API_BASE_URL } from "../../util/apiConfig";
 import QuestionBox from "../../Components/Ui/QuestionBox";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
@@ -58,7 +59,7 @@ const JobQuestionsForm = ({
     if (questions.length > 0) {
       try {
         const response = await axios.post(
-          `${process.env.REACT_APP_Base_API_URl}jobs/${jobId}/questions`,
+          `${API_BASE_URL}jobs/${jobId}/questions`,
           {questions:questions},
           {
             headers: {

@@ -15,9 +15,6 @@ router.post('/', catchAsync(async (req, res, next) => {
 
   const emailMessage = createContactUsMessage(name, email, subject, message);
 
-  await sendEmail(process.env.EMAIL_USER, `Contact Us Message from ${name}`, emailMessage);
-
-  // Save the message to the database
   await ContactMessage.create({
     name,
     email,
@@ -26,6 +23,8 @@ router.post('/', catchAsync(async (req, res, next) => {
     createdAt: new Date(),
     updatedAt: new Date(),
   });
+
+  await sendEmail(process.env.EMAIL_USER, `Contact Us Message from ${name}`, emailMessage);
 
   res.status(200).json({ message: 'Message sent successfully' });
 }));

@@ -2,12 +2,18 @@ const GoogleStrategy = require("passport-google-oauth20").Strategy;
 const passport = require("passport");
 const User = require("../models/userModel");
 
-passport.use(
-  new GoogleStrategy(
+const googleClientId = (process.env.CLIENT_ID || "").trim();
+const googleClientSecret = (process.env.CLIENT_SECRET || "").trim();
+
+if (googleClientId && googleClientSecret) {
+  passport.use(
+    new GoogleStrategy(
     {
-      clientID: process.env.CLIENT_ID,
-      clientSecret: process.env.CLIENT_SECRET,
-      callbackURL: "http://localhost:3000/api/v1/auth/google/callback",
+      clientID: googleClientId,
+      clientSecret: googleClientSecret,
+      callbackURL:
+        process.env.GOOGLE_CALLBACK_URL ||
+        `http://localhost:${process.env.PORT || 3000}/api/v1/auth/google/callback`,
     },
     async (accessToken, refreshToken, profile, done) => {
       try {
@@ -29,8 +35,9 @@ passport.use(
         return done(error);
       }
     }
-  )
-);
+    )
+  );
+}
 
 passport.serializeUser((user, done) => {
   done(null, user.id);

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import styles from "./ResponsiveMenuSlideBar.module.css";
 import { useSelector } from "react-redux";
 import Offcanvas from "react-bootstrap/Offcanvas";
@@ -14,11 +14,18 @@ import {
   faUserTie,
   faEnvelope,
   faBusinessTime,
+  faBookmark,
+  faFileContract,
+  faGears,
+  faPencil,
+  faArrowRightFromBracket,
+  faChartPie,
 } from "@fortawesome/free-solid-svg-icons";
 import ContactsIcon from "./ContactsIcon";
 import { Link } from "react-router-dom";
 import logo from "../../images/mainLogo.png";
 import SearchField from "./SearchField";
+import LogoutModal from "./LogoutModal";
 
 const ResponsiveMenuSlideBar = ({ onClose, show }) => {
   const isLogin = useSelector((state) => state.userInfo.isLogin);
@@ -27,10 +34,12 @@ const ResponsiveMenuSlideBar = ({ onClose, show }) => {
     (state) => state.companyNav.changeNavContent
   );
   const profileData = useSelector((state) => state.profileInfo.data);
+  const [logoutModalShow, setLogoutModalShow] = useState(false);
 
 
   
   return (
+    <>
     <Offcanvas
       show={show}
       onHide={onClose}
@@ -216,13 +225,106 @@ const ResponsiveMenuSlideBar = ({ onClose, show }) => {
                       />
                     </li>
                   </Link>
+                  <Link onClick={onClose} to={"companies"}>
+                    <li className={styles.contact_list_item}>
+                      Companies{" "}
+                      <FontAwesomeIcon
+                        className={styles.list_icons}
+                        icon={faBuilding}
+                      />
+                    </li>
+                  </Link>
+                  <Link onClick={onClose} to={"contact"}>
+                    <li className={styles.contact_list_item}>
+                      Contact Us
+                      <FontAwesomeIcon
+                        icon={faEnvelope}
+                        className={styles.list_icons}
+                      />
+                    </li>
+                  </Link>
                 </>
               )}
             </>
           )}
         </ul>
         {isLogin ? (
-          ""
+          <ul className={styles.contact_list}>
+            {role === "user" ? (
+              <>
+                <Link onClick={onClose} to={`user-profile/${profileData?.UserId}`}>
+                  <li className={styles.contact_list_item}>
+                    My Profile
+                    <FontAwesomeIcon icon={faUserTie} className={styles.list_icons} />
+                  </li>
+                </Link>
+                <Link onClick={onClose} to={"user-info"}>
+                  <li className={styles.contact_list_item}>
+                    Edit Profile
+                    <FontAwesomeIcon icon={faPencil} className={styles.list_icons} />
+                  </li>
+                </Link>
+                <Link onClick={onClose} to={"saved"}>
+                  <li className={styles.contact_list_item}>
+                    Saved Jobs
+                    <FontAwesomeIcon icon={faBookmark} className={styles.list_icons} />
+                  </li>
+                </Link>
+                <Link onClick={onClose} to={"applications"}>
+                  <li className={styles.contact_list_item}>
+                    Applications
+                    <FontAwesomeIcon icon={faFileContract} className={styles.list_icons} />
+                  </li>
+                </Link>
+                <Link onClick={onClose} to={"user-account-setting"}>
+                  <li className={styles.contact_list_item}>
+                    Account Setting
+                    <FontAwesomeIcon icon={faGears} className={styles.list_icons} />
+                  </li>
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link onClick={onClose} to={`company-profile/${profileData?.CompanyId}`}>
+                  <li className={styles.contact_list_item}>
+                    Company Profile
+                    <FontAwesomeIcon icon={faBuilding} className={styles.list_icons} />
+                  </li>
+                </Link>
+                <Link onClick={onClose} to={"company-info"}>
+                  <li className={styles.contact_list_item}>
+                    Edit Profile
+                    <FontAwesomeIcon icon={faPencil} className={styles.list_icons} />
+                  </li>
+                </Link>
+                <Link onClick={onClose} to={`company-dashboard/${profileData?.CompanyId}`}>
+                  <li className={styles.contact_list_item}>
+                    Dashboard
+                    <FontAwesomeIcon icon={faChartPie} className={styles.list_icons} />
+                  </li>
+                </Link>
+                <Link onClick={onClose} to={"company-account-setting"}>
+                  <li className={styles.contact_list_item}>
+                    Account Setting
+                    <FontAwesomeIcon icon={faGears} className={styles.list_icons} />
+                  </li>
+                </Link>
+              </>
+            )}
+            <li
+              className={styles.contact_list_item}
+              onClick={() => {
+                onClose();
+                setLogoutModalShow(true);
+              }}
+            >
+              Log Out
+              <FontAwesomeIcon
+                icon={faArrowRightFromBracket}
+                className={styles.list_icons}
+              />
+            </li>
+          </ul>
         ) : (
           <div
             className={`${styles.side_bar_signing_btns} my-5 d-flex align-items-center justify-content-evenly`}
@@ -250,6 +352,11 @@ const ResponsiveMenuSlideBar = ({ onClose, show }) => {
         </p>
       </Offcanvas.Body>
     </Offcanvas>
+    <LogoutModal
+      show={logoutModalShow}
+      onHide={() => setLogoutModalShow(false)}
+    />
+    </>
   );
 };
 

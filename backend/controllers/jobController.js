@@ -81,7 +81,7 @@ exports.getAllJobs = (req, res, next) => {
   factory.getAll(Job, allJobsInclude)(req, res, next);
 };
 
-exports.getJob = catchAsync(async (req, res) => {
+exports.getJob = catchAsync(async (req, res, next) => {
   const job = await Job.findByPk(req.params.id, {
     include: [
       {
@@ -138,7 +138,7 @@ exports.getJob = catchAsync(async (req, res) => {
   });
 });
 
-exports.createJob = catchAsync(async (req, res) => {
+exports.createJob = catchAsync(async (req, res, next) => {
   if (!req.body.categoriesId || req.body.categoriesId.length < 1) {
     return next(new ApiError("You must specify at least one category.", 400));
   }
@@ -160,7 +160,7 @@ exports.createJob = catchAsync(async (req, res) => {
   });
 });
 
-exports.updateJob = catchAsync(async (req, res) => {
+exports.updateJob = catchAsync(async (req, res, next) => {
   const job = await Job.findByPk(req.params.id);
 
   if (!job) {
@@ -192,7 +192,7 @@ exports.updateJob = catchAsync(async (req, res) => {
   });
 });
 
-exports.deleteJob = catchAsync(async (req, res) => {
+exports.deleteJob = catchAsync(async (req, res, next) => {
   const job = await Job.findByPk(req.params.id);
 
   if (!job) {
@@ -211,7 +211,7 @@ exports.deleteJob = catchAsync(async (req, res) => {
   });
 });
 
-exports.getLatestJob = catchAsync(async (req, res) => {
+exports.getLatestJob = catchAsync(async (req, res, next) => {
   const _limit = Number(req.params.limit);
   const latestJobs = await Job.findAll({
     limit: _limit,
@@ -225,13 +225,13 @@ exports.getLatestJob = catchAsync(async (req, res) => {
   res.status(200).json({ status: "success", latestJobs });
 });
 
-exports.getJobsForMap = catchAsync(async (req, res) => {
+exports.getJobsForMap = catchAsync(async (req, res, next) => {
   const jobs = await Job.findAll({
     attributes: [
       "id",
       "title",
-      [sequelize.fn("ST_X", sequelize.col("location")), "latitude"],
-      [sequelize.fn("ST_Y", sequelize.col("location")), "longitude"],
+      [sequelize.fn("ST_Y", sequelize.col("location")), "latitude"],
+      [sequelize.fn("ST_X", sequelize.col("location")), "longitude"],
       "createdAt",
     ],
   });
@@ -246,7 +246,7 @@ exports.getJobsForMap = catchAsync(async (req, res) => {
 
 // Questions
 
-exports.addJobQuestions = catchAsync(async (req, res) => {
+exports.addJobQuestions = catchAsync(async (req, res, next) => {
   const job = await Job.findByPk(req.params.jobId);
 
   if (!job) {
@@ -269,7 +269,7 @@ exports.addJobQuestions = catchAsync(async (req, res) => {
   });
 });
 
-exports.updateJobQuestion = catchAsync(async (req, res) => {
+exports.updateJobQuestion = catchAsync(async (req, res, next) => {
   const job = await Job.findByPk(req.params.jobId);
 
   if (!job) {
@@ -296,7 +296,7 @@ exports.updateJobQuestion = catchAsync(async (req, res) => {
   });
 });
 
-exports.deleteJobQuestion = catchAsync(async (req, res) => {
+exports.deleteJobQuestion = catchAsync(async (req, res, next) => {
   const job = await Job.findByPk(req.params.jobId);
 
   if (!job) {
@@ -342,10 +342,12 @@ exports.applyForJob = catchAsync(async (req, res, next) => {
     where: { JobId: job.id },
   });
 
+  const answers = Array.isArray(req.body.answers) ? req.body.answers : [];
+
   if (
-    jobQuestions.length !== (req.body.answers?.length || 0) ||
+    jobQuestions.length !== answers.length ||
     !jobQuestions.every((question) =>
-      req.body.answers.some((answer) => +answer.QuestionId === question.id)
+      answers.some((answer) => +answer.QuestionId === question.id)
     )
   ) {
     return next(new ApiError("You must answer all the questions", 400));
@@ -356,9 +358,11 @@ exports.applyForJob = catchAsync(async (req, res, next) => {
     JobId: job.id,
   });
 
-  await Promise.all(
-    req.body.answers.map((answer) => application.createAnswer(answer))
-  );
+  if (answers.length) {
+    await Promise.all(
+      answers.map((answer) => application.createAnswer(answer))
+    );
+  }
 
   res.status(201).json({
     status: "success",
@@ -368,7 +372,7 @@ exports.applyForJob = catchAsync(async (req, res, next) => {
   });
 });
 
-exports.getJobApplications = catchAsync(async (req, res) => {
+exports.getJobApplications = catchAsync(async (req, res, next) => {
   const job = await Job.findByPk(req.params.jobId, {
     include: [
       {
@@ -411,7 +415,7 @@ exports.getJobApplications = catchAsync(async (req, res) => {
   });
 });
 
-exports.getJobApplication = catchAsync(async (req, res) => {
+exports.getJobApplication = catchAsync(async (req, res, next) => {
   const job = await Job.findByPk(req.params.jobId, {
     include: [
       {
@@ -459,7 +463,7 @@ exports.getJobApplication = catchAsync(async (req, res) => {
   });
 });
 
-exports.updateApplicationStatus = catchAsync(async (req, res) => {
+exports.updateApplicationStatus = catchAsync(async (req, res, next) => {
   const job = await Job.findByPk(req.params.jobId);
 
   if (!job) {
@@ -618,6 +622,56 @@ exports.getAllSavedJobs = catchAsync(async (req, res, next) => {
     status: "success",
     results: jobs.length,
     data: { jobs },
+  });
+});
+
+exports.getUserApplications = catchAsync(async (req, res, next) => {
+  const applications = await Application.findAll({
+    where: { UserId: req.user.id },
+    order: [["createdAt", "DESC"]],
+  });
+
+  const jobIds = applications.map((application) => application.JobId);
+  const jobs = jobIds.length
+    ? await Job.findAll({
+        where: { id: jobIds },
+        include: [
+          {
+            model: Company,
+            attributes: ["id", "name"],
+            include: {
+              model: CompanyProfile,
+              attributes: ["logo", "country", "city"],
+            },
+          },
+        ],
+      })
+    : [];
+
+  const jobsById = new Map(jobs.map((job) => [job.id, job]));
+  const data = applications
+    .map((application) => {
+      const job = jobsById.get(application.JobId);
+      if (!job) {
+        return null;
+      }
+
+      return {
+        ...job.toJSON(),
+        Application: {
+          id: application.id,
+          status: application.status,
+          stage: application.stage,
+          createdAt: application.createdAt,
+        },
+      };
+    })
+    .filter(Boolean);
+
+  res.status(200).json({
+    status: "success",
+    results: data.length,
+    data: { jobs: data },
   });
 });
 

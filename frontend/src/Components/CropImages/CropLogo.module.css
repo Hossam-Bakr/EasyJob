@@ -13,7 +13,7 @@
 .modal_body{
     background-color:var(--vanilla) !important;
     min-height: 400px;
-    min-width: 500px;
+    min-width: min(500px, 100%);
     position: relative;
 }
 .modal_footer{

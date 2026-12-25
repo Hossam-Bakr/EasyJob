@@ -53,6 +53,9 @@
     width: 3.125rem;
     height: 1.875rem;
     cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
 }
 
 .half_line{
@@ -97,23 +100,51 @@
     margin-right: 50px;
 }
 
+.nav_actions{
+    margin-right: 1.5rem;
+}
+
+.notify_wrap{
+    margin-right: 1rem;
+}
+
 @media screen and (max-width:1150px) {
     
     .list{
         display: block;
+        margin-left: 0.75rem;
     }
 
     .special_hidden{
         display: none !important;
     }
+
+    .burger_list{
+        display: none !important;
+    }
+
+    .nav_actions{
+        margin-right: 0.25rem;
+    }
+
+    .brand{
+        margin-right: 0.5rem !important;
+    }
 }
 
 @media screen and (max-width:536px) {
-    .sign_btn{
+    .sign_btn_secondary{
         display: none ;
     }
     .brand{
-        width: 9.375rem;
+        width: 7.5rem;
+    }
+    .sign_btn{
+        margin-inline: 0.25rem;
+    }
+    .list{
+        margin-left: 0.35rem;
+        font-size: 1.75rem;
     }
 }
 

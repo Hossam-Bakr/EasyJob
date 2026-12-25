@@ -84,7 +84,7 @@ const companyProfileInclude = {
   ],
 };
 
-exports.getCompanyProfile = catchAsync(async (req, res) => {
+exports.getCompanyProfile = catchAsync(async (req, res, next) => {
   companyProfileInclude.include[0].attributes.push(
     "jobPostsUsed",
     "unlocksUsed",
@@ -103,7 +103,7 @@ exports.getCompanyProfile = catchAsync(async (req, res) => {
   });
 });
 
-exports.getCompanyProfileById = catchAsync(async (req, res) => {
+exports.getCompanyProfileById = catchAsync(async (req, res, next) => {
   const company = await Company.findByPk(req.params.id);
 
   if (!company) {
@@ -120,7 +120,7 @@ exports.getCompanyProfileById = catchAsync(async (req, res) => {
   });
 });
 
-exports.updateCompanyMedia = catchAsync(async (req, res) => {
+exports.updateCompanyMedia = catchAsync(async (req, res, next) => {
   const companyProfile = await req.company.getCompanyProfile();
 
   if (!companyProfile.logo && !req.files.logo) {
@@ -175,7 +175,7 @@ exports.updateCompanyMedia = catchAsync(async (req, res) => {
   });
 });
 
-exports.updateCompanyInfo = catchAsync(async (req, res) => {
+exports.updateCompanyInfo = catchAsync(async (req, res, next) => {
   const companyProfile = await req.company.getCompanyProfile();
 
   const expectedFields = [
@@ -201,7 +201,7 @@ exports.updateCompanyInfo = catchAsync(async (req, res) => {
   });
 });
 
-exports.updateOnlinePresence = catchAsync(async (req, res) => {
+exports.updateOnlinePresence = catchAsync(async (req, res, next) => {
   const companyProfile = await req.company.getCompanyProfile();
 
   const expectedFields = [
@@ -230,7 +230,7 @@ exports.updateOnlinePresence = catchAsync(async (req, res) => {
   });
 });
 
-exports.updateSpecializations = catchAsync(async (req, res) => {
+exports.updateSpecializations = catchAsync(async (req, res, next) => {
   const companyProfile = await req.company.getCompanyProfile();
 
   await companyProfile.setSpecializations(req.body.specializations);
@@ -244,14 +244,14 @@ exports.updateSpecializations = catchAsync(async (req, res) => {
 });
 
 // change password Of company
-exports.changePassword = catchAsync(async (req, res) => {
+exports.changePassword = catchAsync(async (req, res, next) => {
   const company = req.company;
   company.password = req.body.newPassword;
   await company.save();
   res.status(200).json({ status: "success", companyData: company });
 });
 
-exports.deleteCompanyAccount = catchAsync(async (req, res) => {
+exports.deleteCompanyAccount = catchAsync(async (req, res, next) => {
   if (!req.company) {
     throw new Error("company not found");
   }
@@ -263,7 +263,7 @@ exports.deleteCompanyAccount = catchAsync(async (req, res) => {
   }
 });
 
-exports.changeCompanyEmail = catchAsync(async (req, res) => {
+exports.changeCompanyEmail = catchAsync(async (req, res, next) => {
   const { newEmail } = req.body;
 
   const company = req.company;

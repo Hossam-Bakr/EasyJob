@@ -8,7 +8,7 @@ const Industry = require("../models/industryModel");
 const catchAsync = require("../utils/catchAsync");
 const ApiError = require("../utils/ApiError");
 
-exports.getCandidatesByCompanyCategories = catchAsync(async (req, res) => {
+exports.getCandidatesByCompanyCategories = catchAsync(async (req, res, next) => {
   const companyId = req.params.companyId;
   const { search, filter } = req.query;
 

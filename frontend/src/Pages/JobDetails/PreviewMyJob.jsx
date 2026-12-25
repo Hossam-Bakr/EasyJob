@@ -29,6 +29,11 @@ import EasyJobLocation from "../../Components/Maps/EasyJobLocation";
 import ConfirmModal from "../../Components/Ui/ConfirmModal";
 import UpdateJobModal from "../PostAJob/UpdateJobModal";
 import ShowJobQuestionsModal from "../../Components/Ui/ShowJobQuestionsModal";
+import {
+  geoJsonToLeafletPosition,
+  getClientUrl,
+  getCompanyMediaUrl,
+} from "../../util/apiConfig";
 const PreviewMyJob = () => {
   const { jobId } = useParams();
   const [profilePic, setProfilePic] = useState(null);
@@ -74,7 +79,7 @@ const PreviewMyJob = () => {
         if (data.Company.CompanyProfile) {
           if (data.Company.CompanyProfile.logo) {
             setProfilePic(null);
-            const profileLogoUrl = `http://127.0.0.1:3000/companies/${data.Company.CompanyProfile.logo}`;
+            const profileLogoUrl = getCompanyMediaUrl(data.Company.CompanyProfile.logo);
             setProfilePic(profileLogoUrl);
           }
         }
@@ -208,7 +213,7 @@ const PreviewMyJob = () => {
                               />
                               <span className="mini_word">
                                 <p className="m-0" ref={textRef}>
-                                  http://localhost:3001/job-details/{jobId}
+                                  {getClientUrl(`/job-details/${jobId}`)}
                                 </p>
                               </span>
                             </div>
@@ -317,7 +322,11 @@ const PreviewMyJob = () => {
                 <section className="my-5 py-5">
                   <section className={` ${styles.ourLocation}`}>
                     <SectionMainTitle title="Job Location on Map" />
-                    <EasyJobLocation myPosition={data.location?.coordinates} />
+                    <EasyJobLocation
+                      myPosition={geoJsonToLeafletPosition(
+                        data.location?.coordinates
+                      )}
+                    />
                   </section>
                 </section>
               </div>

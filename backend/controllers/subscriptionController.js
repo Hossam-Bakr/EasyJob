@@ -3,7 +3,7 @@ const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
 const catchAsync = require("../utils/catchAsync");
 const ApiError = require("../utils/ApiError");
 
-exports.getSubscription = catchAsync(async (req, res) => {
+exports.getSubscription = catchAsync(async (req, res, next) => {
   if (!req.company.stripeSubscriptionId) {
     return next(new ApiError("You need to create a subscription first", 400));
   }
@@ -52,9 +52,14 @@ exports.getSubscription = catchAsync(async (req, res) => {
   });
 });
 
-exports.createSubscription = catchAsync(async (req, res) => {
-  const successUrl = req.body.successUrl;
-  const cancelUrl = req.body.cancelUrl;
+const getClientBaseUrl = () =>
+  (process.env.CLIENT_URL || "http://localhost:3001").replace(/\/$/, "");
+
+exports.createSubscription = catchAsync(async (req, res, next) => {
+  const clientBaseUrl = getClientBaseUrl();
+  const successUrl =
+    process.env.STRIPE_SUCCESS_URL || `${clientBaseUrl}/PaymentSuccessful`;
+  const cancelUrl = process.env.STRIPE_CANCEL_URL || `${clientBaseUrl}/packages`;
   let customerId = req.company.stripeCustomerId;
 
   if (!customerId) {
@@ -93,14 +98,15 @@ exports.createSubscription = catchAsync(async (req, res) => {
   });
 });
 
-exports.updateSubscription = catchAsync(async (req, res) => {
+exports.updateSubscription = catchAsync(async (req, res, next) => {
   if (!req.company.stripeCustomerId || !req.company.stripeSubscriptionId) {
     return next(new ApiError("You need to create a subscription first", 400));
   }
 
   const session = await stripe.billingPortal.sessions.create({
     customer: req.company.stripeCustomerId,
-    return_url: req.body.returnUrl,
+    return_url:
+      process.env.STRIPE_RETURN_URL || `${getClientBaseUrl()}/packages`,
   });
 
   res.status(200).json({
@@ -109,7 +115,7 @@ exports.updateSubscription = catchAsync(async (req, res) => {
   });
 });
 
-exports.webhookCheckout = catchAsync(async (req, res) => {
+exports.webhookCheckout = catchAsync(async (req, res, next) => {
   let event = req.body;
 
   // console.log("🎉🎈 Webhook received 🎉🎈");
@@ -177,6 +183,9 @@ exports.webhookCheckout = catchAsync(async (req, res) => {
 
 exports.checkAllowedJobPosts = catchAsync(async (req, res, next) => {
   if (!req.company.stripeSubscriptionId) {
+    if (process.env.NODE_ENV !== "production") {
+      return next();
+    }
     return next(new ApiError("You need to create a subscription first", 400));
   }
 

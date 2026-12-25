@@ -39,6 +39,7 @@ const Candidates = () => {
   const [minYearsOfExpFilteration, setMinYearsOfExpFilteration] = useState("");
   const [isOpenToWork, setisOpenToWork] = useState(false);
   const [hasDrivingLicense, setHasDrivingLicense] = useState(false);
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [showMoreCities, setShowMoreCities] = useState(false);
   const categories = useSelector((state) => state.category.categories);
   // const outSideFilteration = useSelector((state) => state.filter.data);
@@ -298,7 +299,13 @@ const Candidates = () => {
     <>
       <Container fluid className="mb-5">
         <Row className="g-0">
-          <Col sm={4} xl={3} className={styles.aside_container}>
+          <Col
+            xs={12}
+            xl={3}
+            className={`${styles.aside_container} ${
+              showMobileFilters ? styles.aside_open : ""
+            }`}
+          >
             <aside className={styles.job_filters}>
               <Accordion alwaysOpen defaultActiveKey={["0"]}>
                 <FilterAccordion title="Filter by Title" eventKey="0">
@@ -660,7 +667,7 @@ const Candidates = () => {
               </Accordion>
             </aside>
           </Col>
-          <Col sm={8} xl={9}>
+          <Col xs={12} xl={9}>
             <section className={styles.job_posts}>
               <Container fluid>
                 <Row>
@@ -672,6 +679,13 @@ const Candidates = () => {
                         isSearching={isSearching}
                       />
                   </div>
+                  <button
+                    type="button"
+                    className={styles.filter_toggle}
+                    onClick={() => setShowMobileFilters((open) => !open)}
+                  >
+                    {showMobileFilters ? "Hide Filters" : "Show Filters"}
+                  </button>
 
                   <GridButtons
                     gridView={gridView}

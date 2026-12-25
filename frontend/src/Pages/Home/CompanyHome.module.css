@@ -92,7 +92,7 @@
     margin: 1.875rem 0;
 }
 .hiring_img{
-    width:28.125rem;
+    width: min(28.125rem, 100%);
     border-radius: 0.625rem;
 }
 .hiring_img img{
@@ -107,4 +107,20 @@
     padding: 1.25rem 0;
     min-height: 40vh;
     padding: 3.125rem 0;
+}
+
+@media screen and (max-width:768px) {
+    .capture h2,
+    .first_sec_caption h2,
+    .fourth_sec h2{
+        font-size: 1.75rem;
+    }
+    .first_sec{
+        min-height: auto;
+        margin-top: 1.5rem;
+        padding: 1.5rem 0.75rem;
+    }
+    .company_header{
+        min-height: 70vh;
+    }
 }

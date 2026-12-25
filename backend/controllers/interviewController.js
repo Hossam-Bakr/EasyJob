@@ -19,7 +19,7 @@ const interviewInclude = [
 
 exports.getInterviews = factory.getAll(Interview, interviewInclude);
 
-exports.getInterview = catchAsync(async (req, res) => {
+exports.getInterview = catchAsync(async (req, res, next) => {
   const interview = await req.company.getInterviews({
     where: { id: req.params.id },
     include: interviewInclude,
@@ -37,7 +37,7 @@ exports.getInterview = catchAsync(async (req, res) => {
   });
 });
 
-exports.scheduleInterview = catchAsync(async (req, res) => {
+exports.scheduleInterview = catchAsync(async (req, res, next) => {
   const application = await Application.findByPk(req.body.applicationId);
 
   if (!application) {
@@ -59,7 +59,7 @@ exports.scheduleInterview = catchAsync(async (req, res) => {
   });
 });
 
-exports.updateInterview = catchAsync(async (req, res) => {
+exports.updateInterview = catchAsync(async (req, res, next) => {
   const interview = await req.company.getInterviews({
     where: { id: req.params.id },
   });
