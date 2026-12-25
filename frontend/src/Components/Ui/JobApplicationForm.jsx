@@ -9,6 +9,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useSelector } from "react-redux";
 import MainButton from "./MainButton";
 import UploadVoiceRecord from "../UploadVoice/UploadVoiceRecord";
+import { API_BASE_URL } from "../../util/apiConfig";
 
 const JobApplicationForm = ({
   questions,
@@ -75,7 +76,7 @@ const JobApplicationForm = ({
     console.log(myAnswers)
     try {
       const res = await axios.post(
-        `${process.env.REACT_APP_Base_API_URl}jobs/${jobId}/apply`,
+        `${API_BASE_URL}jobs/${jobId}/apply`,
         { answers: myAnswers },
         {
           headers: {
@@ -263,7 +264,10 @@ const JobApplicationForm = ({
             There are no questions for this job
           </h4>
           <div className="text-center">
-            <MainButton text="Submit" />
+            <MainButton
+              text={isLoading ? "Submitting..." : "Submit"}
+              onClick={handleSubmittedForm}
+            />
           </div>
         </div>
       )}

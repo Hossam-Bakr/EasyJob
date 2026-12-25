@@ -6,6 +6,20 @@
     grid-row-gap: 2.5rem;
     position: relative;
 }
+
+@media screen and (max-width:991px) {
+    .board_container{
+        padding: 1rem 0.5rem;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+        -webkit-overflow-scrolling: touch;
+    }
+    .stage_board{
+        min-width: 16.5rem;
+        min-height: 70vh;
+    }
+}
 /* _______________________________________________column____________________________________________________ */
 .stage_board{
     -ms-overflow-style: none;

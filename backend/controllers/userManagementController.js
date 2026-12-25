@@ -100,9 +100,17 @@ exports.searchUsers = catchAsync(async (req, res, next) => {
   const users = await User.findAll({
     where: {
       [Op.or]: [
-        { firstName: { [Op.like]: `%${query}%` } },
-        { lastName: { [Op.like]: `%${query}%` } },
-        { email: { [Op.like]: `%${query}%` } },
+        { firstName: { [Op.like]: `%${query || ""}%` } },
+        { lastName: { [Op.like]: `%${query || ""}%` } },
+        { email: { [Op.like]: `%${query || ""}%` } },
+      ],
+    },
+    attributes: {
+      exclude: [
+        "password",
+        "passwordResetCode",
+        "passwordResetExpire",
+        "passwordResetVerified",
       ],
     },
   });
@@ -117,7 +125,16 @@ exports.searchUsers = catchAsync(async (req, res, next) => {
 
 // View user profile
 exports.viewUserProfile = catchAsync(async (req, res, next) => {
-  const user = await User.findByPk(req.params.id);
+  const user = await User.findByPk(req.params.id, {
+    attributes: {
+      exclude: [
+        "password",
+        "passwordResetCode",
+        "passwordResetExpire",
+        "passwordResetVerified",
+      ],
+    },
+  });
 
   if (!user) {
     return next(new ApiError('No user found with that ID', 404));

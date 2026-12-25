@@ -16,6 +16,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getUserProfile } from "../../util/Http";
 import LoadingTwo from "../../Components/Ui/LoadingTwo";
 import axios from "axios";
+import { API_BASE_URL, getUserMediaUrl } from "../../util/apiConfig";
 
 const EmployeeCard = ({
   emp,
@@ -39,7 +40,7 @@ const EmployeeCard = ({
   useEffect(() => {
     if (data) {
       if (data?.data?.userProfile?.avatar) {
-        const profileAvatar = `http://127.0.0.1:3000/users/${data?.data?.userProfile?.avatar}`;
+        const profileAvatar = getUserMediaUrl(data?.data?.userProfile?.avatar);
         setProfilePic(profileAvatar);
       } else {
         setProfilePic(null);
@@ -51,7 +52,7 @@ const EmployeeCard = ({
     if (state) {
       try {
         const response = await axios.patch(
-          `${process.env.REACT_APP_Base_API_URl}jobs/${emp.jobId}/applications/${emp.appId}/status`,
+          `${API_BASE_URL}jobs/${emp.jobId}/applications/${emp.appId}/status`,
           { status: state },
           {
             headers: {

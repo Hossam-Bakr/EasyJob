@@ -11,6 +11,7 @@ import Loading from "../../Components/Ui/Loading";
 import FloatingPopup from "../../Components/Ui/FloatingPopup";
 import MainBtnThree from "../../Components/Ui/MainBtnThree";
 import axios from "axios";
+import { API_BASE_URL } from "../../util/apiConfig";
 
 const JobStagesBoard = () => {
   const [screeningStage, setScreeningStage] = useState([]);
@@ -120,7 +121,7 @@ const JobStagesBoard = () => {
       for (const employee of employees) {
         try {
           const response = await axios.patch(
-            `${process.env.REACT_APP_Base_API_URl}jobs/${employee.jobId}/applications/${employee.appId}/stage`,
+            `${API_BASE_URL}jobs/${employee.jobId}/applications/${employee.appId}/stage`,
             { stage: stage },
             {
               headers: {

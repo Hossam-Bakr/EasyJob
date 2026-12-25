@@ -2,6 +2,8 @@
     position: relative;
     padding-top: 1.25rem;
     margin-top: 3.125rem;
+    overflow-x: hidden;
+    max-width: 100%;
 }
 .header::after{
     content: '';
@@ -191,17 +193,38 @@
 
 }
 @media screen and  (max-width:992px) {
+    .header{
+        margin-top: 1.25rem;
+        overflow: hidden;
+    }
     .header_caption h1{
-        margin-top: 50px;
+        margin-top: 1.25rem;
+        font-size: 3.25rem;
+        line-height: 1.15;
+    }
+    .header_caption h4{
+        font-size: 1.05rem;
+        padding-inline: 0.75rem;
+    }
+    .header_banner{
+        width: min(25rem, 90%);
+    }
+    .banner_container{
+        overflow: hidden;
+        min-height: 22rem;
+        padding-bottom: 1.5rem;
     }
 }
 @media screen and  (max-width:522px) {
+    .header_caption h1{
+        font-size: 2.5rem;
+    }
     .banner_container{
-        width: 80%;
+        width: 100%;
         margin: auto;
     }
     .header_banner{
-        width: 70%;
+        width: 78%;
         margin: auto;
     }
     .floating_box_two{
@@ -246,7 +269,7 @@
         height: 21.875rem;
 
     }
-    .small_circle0_shape{
+    .small_circle_shape{
         width: 15.625rem;
         height: 15.625rem;
     }

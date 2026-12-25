@@ -40,6 +40,13 @@ router
   .post(jobController.saveJob);
 router.delete("/saved/:savedJobId", jobController.deleteSavedJob);
 
+router.get(
+  "/applied",
+  authController.protect,
+  authController.restrictTo("user"),
+  jobController.getUserApplications
+);
+
 router
   .route("/:id")
   .get(jobController.getJob)

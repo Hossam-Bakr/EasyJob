@@ -1,6 +1,6 @@
 .about_header{
     height: 40vh;
-    width: 100vw;
+    width: 100%;
     background-image: url(../../images/aboutCover.jpg);
     background-size: cover;
     background-position: 50% 50%;
@@ -129,7 +129,7 @@
 /* ________________________________________location_________________________________________________________ */
 .ourLocation{
     height: 60vh;
-    width: 98vw;
+    width: 100%;
     margin: 3.125rem auto;
 }
 
@@ -156,8 +156,20 @@
 
 @media screen and (max-width:595px) {
    .about_title{
-    padding-inline: 5px;
-    width: 98vw;
+    padding: 1.5rem 0.75rem;
+    width: calc(100% - 1rem);
+   }
+   .about_title h1{
+    font-size: 1.75rem;
+   }
+   .about_title p{
+    padding-inline: 0.25rem;
+   }
+   .memeber{
+    padding: 1.25rem 0.75rem;
+   }
+   .ourLocation{
+    height: 40vh;
    }
 }
 

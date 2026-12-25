@@ -36,6 +36,7 @@ import UserProfilePic from "../Ui/UserProfilePic";
 import CustomDropDownItem from "../Ui/CustomDropDownItem";
 import Dropdown from "react-bootstrap/Dropdown";
 import MainBtnThree from "../Ui/MainBtnThree";
+import { getClientUrl } from "../../util/apiConfig";
 
 const ProfileHeader = ({
   cover,
@@ -167,7 +168,7 @@ const ProfileHeader = ({
                             />
                             <span className="mini_word">
                               <p className="m-0" ref={textRef}>
-                                http://localhost:3001/company-profile/{url}
+                                {getClientUrl(`/company-profile/${url}`)}
                               </p>
                             </span>
                           </div>

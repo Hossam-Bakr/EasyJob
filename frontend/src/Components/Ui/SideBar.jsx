@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+import { getCompanyMediaUrl, getUserMediaUrl } from "../../util/apiConfig";
 import styles from "./SideBar.module.css";
 import Offcanvas from "react-bootstrap/Offcanvas";
 import ContactsIcon from "./ContactsIcon";
@@ -77,12 +78,12 @@ const SideBar = ({ onClose, show }) => {
     setProfilePic(null);
     if (role === "company") {
       if (profileData?.logo) {
-        const profileLogoUrl = `http://127.0.0.1:3000/companies/${profileData.logo}`;
+        const profileLogoUrl = getCompanyMediaUrl(profileData.logo);
         setProfilePic(profileLogoUrl);
       }
     } else {
       if (profileData?.avatar) {
-        const profileAvatar = `http://127.0.0.1:3000/users/${profileData.avatar}`;
+        const profileAvatar = getUserMediaUrl(profileData.avatar);
         setProfilePic([profileAvatar]);
       }
     }

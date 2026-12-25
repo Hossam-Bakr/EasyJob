@@ -1,6 +1,7 @@
 import axios from "axios";
 import { savedJobActions } from "./savedJobs-slice";
-const baseServerUrl = "http://127.0.0.1:3000/api/v1/";
+import { API_BASE_URL } from "../util/apiConfig";
+const baseServerUrl = API_BASE_URL;
 
 export const getSavedJobsHandler = (token) => {
   return async (dispatch) => {

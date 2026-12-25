@@ -1,5 +1,5 @@
 .register_container{
-    width: 100vw;
+    width: 100%;
     min-height: 92vh;
     padding: 1.25rem;
     display: flex;

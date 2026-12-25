@@ -28,6 +28,11 @@ import FloatingPopup from "../../Components/Ui/FloatingPopup";
 import CustomDropDownItem from "../../Components/Ui/CustomDropDownItem";
 import SectionMainTitle from "../../Components/Ui/SectionMainTitle";
 import EasyJobLocation from "../../Components/Maps/EasyJobLocation";
+import {
+  geoJsonToLeafletPosition,
+  getClientUrl,
+  getCompanyMediaUrl,
+} from "../../util/apiConfig";
 
 const JobDetails = () => {
   const {jobId} = useParams();
@@ -92,7 +97,7 @@ const JobDetails = () => {
         if (data.Company.CompanyProfile) {
           if (data.Company.CompanyProfile.logo) {
             setProfilePic(null);
-            const profileLogoUrl = `http://127.0.0.1:3000/companies/${data.Company.CompanyProfile.logo}`;
+            const profileLogoUrl = getCompanyMediaUrl(data.Company.CompanyProfile.logo);
             setProfilePic(profileLogoUrl);
           }
         }
@@ -178,7 +183,7 @@ const JobDetails = () => {
                     )}
                   </ul>
                 </Col>
-                <Col md={6} className="d-flex flex-column align-items-end">
+                <Col md={6} className="d-flex flex-column align-items-md-end align-items-start">
                   <div className="d-flex justify-content-center align-items-start">
                     <div
                       className={styles.bookmark_icon}
@@ -209,7 +214,7 @@ const JobDetails = () => {
                             />
                             <span className="mini_word">
                               <p className="m-0" ref={textRef}>
-                                http://localhost:3001/job-details/{jobId}
+                                {getClientUrl(`/job-details/${jobId}`)}
                               </p>
                             </span>
                           </div>
@@ -319,7 +324,9 @@ const JobDetails = () => {
                     <section className={` ${styles.ourLocation}`}>
                       <SectionMainTitle title="Job Location on Map" />
                       <EasyJobLocation
-                        myPosition={data.location?.coordinates}
+                        myPosition={geoJsonToLeafletPosition(
+                          data.location?.coordinates
+                        )}
                       />
                     </section>
                   </section>

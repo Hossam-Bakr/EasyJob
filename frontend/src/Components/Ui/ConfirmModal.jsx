@@ -8,6 +8,7 @@ import { saveIsLoginState } from "../../Store/userInfo-actions";
 import { useNavigate } from "react-router-dom";
 import { userActions } from "../../Store/userInfo-slice";
 import axios from "axios";
+import { API_BASE_URL } from "../../util/apiConfig";
 
 const ConfirmModal = ({
   onHide,
@@ -42,7 +43,7 @@ const ConfirmModal = ({
     console.log("bl7")
     try {
       const response = await axios.delete(
-        `${process.env.REACT_APP_Base_API_URl}jobs/${jobId}`,
+        `${API_BASE_URL}jobs/${jobId}`,
         { headers: {
           Authorization:`Bearer ${token}`
         } }

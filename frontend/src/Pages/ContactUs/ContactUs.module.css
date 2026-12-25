@@ -83,4 +83,12 @@
     .contact_info{
         display: none;
     }
+    .form_title{
+        font-size: 2rem;
+        line-height: 2.25rem;
+        letter-spacing: 0;
+    }
+    .sub_title{
+        letter-spacing: 0.12rem;
+    }
 }

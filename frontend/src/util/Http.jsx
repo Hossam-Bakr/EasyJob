@@ -1,5 +1,6 @@
 import axios from "axios";
-const baseServerUrl = process.env.REACT_APP_Base_API_URl;
+import { API_BASE_URL, getAuthHeaders, getStoredToken } from "./apiConfig";
+const baseServerUrl = API_BASE_URL;
 
 const signFormsHandler = async ({ type, formData, method }) => {
   try {
@@ -491,7 +492,11 @@ export const getJobs = async ({
           },
         });
       } else if (method === "delete") {
-        response = await axios.delete(`${baseServerUrl}jobs${type}${formData}`);
+        response = await axios.delete(`${baseServerUrl}jobs${type}${formData}`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
       }
     } else {
       response = await axios(`${baseServerUrl}jobs/${paramValues}`, {
@@ -558,6 +563,20 @@ export const getCompanies = async ({
     return res.data;
   } catch (error) {
     console.log(error);
+  }
+};
+
+export const getUserApplications = async (token) => {
+  try {
+    const res = await axios.get(`${baseServerUrl}jobs/applied`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return res.data;
+  } catch (error) {
+    console.error(error);
+    throw error;
   }
 };
 
@@ -808,25 +827,36 @@ export const sendContactUs = async ({ formData }) => {
   }
 };
 
-export const usersManageMent = async ({ formData, method, type }) => {
+export const usersManageMent = async ({ formData, method, type, token }) => {
   console.log("type", type);
+  const authHeaders = getAuthHeaders(token || getStoredToken());
   try {
     let response;
     if (method === "post") {
       response = await axios.post(
         `${baseServerUrl}userManagement/${type}`,
-        formData
+        formData,
+        { headers: authHeaders }
       );
     } else if (method === "delete") {
-      response = await axios.delete(`${baseServerUrl}userManagement/${type}`);
+      response = await axios.delete(`${baseServerUrl}userManagement/${type}`, {
+        headers: authHeaders,
+      });
     } else if (method === "patch") {
-      response = await axios.patch(`${baseServerUrl}userManagement/${type}`);
+      response = await axios.patch(
+        `${baseServerUrl}userManagement/${type}`,
+        formData,
+        { headers: authHeaders }
+      );
     } else if (method === "get") {
-      response = await axios(`${baseServerUrl}userManagement/${type}`);
+      response = await axios(`${baseServerUrl}userManagement/${type}`, {
+        headers: authHeaders,
+      });
     } else if (method === "changeEmail") {
       response = await axios.patch(
         `${baseServerUrl}userManagement/${type}`,
-        formData
+        formData,
+        { headers: authHeaders }
       );
     }
     return response.data;
@@ -846,26 +876,36 @@ export const usersManageMent = async ({ formData, method, type }) => {
   }
 };
 
-export const companiesManageMent = async ({ formData, method, type }) => {
+export const companiesManageMent = async ({ formData, method, type, token }) => {
+  const authHeaders = getAuthHeaders(token || getStoredToken());
   try {
     let response;
     if (method === "post") {
       response = await axios.post(
         `${baseServerUrl}companyManagement/${type}`,
-        formData
+        formData,
+        { headers: authHeaders }
       );
     } else if (method === "delete") {
       response = await axios.delete(
-        `${baseServerUrl}companyManagement/${type}`
+        `${baseServerUrl}companyManagement/${type}`,
+        { headers: authHeaders }
       );
     } else if (method === "patch") {
-      response = await axios.patch(`${baseServerUrl}companyManagement/${type}`);
+      response = await axios.patch(
+        `${baseServerUrl}companyManagement/${type}`,
+        formData,
+        { headers: authHeaders }
+      );
     } else if (method === "get") {
-      response = await axios(`${baseServerUrl}companyManagement/${type}`);
+      response = await axios(`${baseServerUrl}companyManagement/${type}`, {
+        headers: authHeaders,
+      });
     } else if (method === "changeEmail") {
       response = await axios.patch(
         `${baseServerUrl}companyManagement/${type}`,
-        formData
+        formData,
+        { headers: authHeaders }
       );
     }
     return response.data;

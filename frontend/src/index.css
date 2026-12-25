@@ -7,11 +7,25 @@
   box-sizing: border-box;
 }
 
+html,body,#root{
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 body{
   scroll-behavior: smooth !important;
   background-color: var(--main_bg_color) !important;
   overflow-x: hidden;
   font-family: var(--main_font);
+}
+
+img,video,canvas,iframe{
+  max-width: 100%;
+}
+
+.table-responsive,
+table{
+  max-width: 100%;
 }
 
 :root{
@@ -178,9 +192,31 @@ select{
   body,html{
     font-size: 14px;
   }
+  .or_span::after,
+  .or_span::before{
+    width: 4.5rem;
+  }
+  .nav-tabs{
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-tabs .nav-link{
+    white-space: nowrap;
+  }
+  .container,
+  .container-fluid{
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
 }
 @media screen and (max-width:450px) {
   .swiper-button-next,.swiper-button-prev{
    display: none !important;
+  }
+  .or_span::after,
+  .or_span::before{
+    width: 3.25rem;
   }
 }

@@ -11,6 +11,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { edietActions } from "../../Store/defaultEdietPage-slice";
 import fetchVisitProfileData from './../../Store/visitProfile-actions';
+import { getCompanyMediaUrl } from "../../util/apiConfig";
 
 const CompanyPost = ({ logo, name, industryId, desc, country, city, grid,companyId }) => {
 
@@ -35,7 +36,7 @@ const CompanyPost = ({ logo, name, industryId, desc, country, city, grid,company
   useEffect(() => {
     setJobCompanyLogo(null);
     if (logo) {
-      const compLogo = `http://127.0.0.1:3000/companies/${logo}`;
+      const compLogo = getCompanyMediaUrl(logo);
       setJobCompanyLogo(compLogo);
     }
   }, [logo]);
@@ -48,16 +49,14 @@ const CompanyPost = ({ logo, name, industryId, desc, country, city, grid,company
     const role="company";
 
     if(companyId){
-      const res=await dispatch(fetchVisitProfileData(token, role,companyId));
-      if(res?.status==="success"){
-        if(type==="jobs"){
-          dispatch(edietActions.setDefaultCompanyProfilePage("jobs"))
-        }
-        else{
-          dispatch(edietActions.setDefaultCompanyProfilePage("overview"))
-        }
-        navigate(`/companyProfile/${companyId}`)
+      await dispatch(fetchVisitProfileData(token, role,companyId));
+      if(type==="jobs"){
+        dispatch(edietActions.setDefaultCompanyProfilePage("jobs"))
       }
+      else{
+        dispatch(edietActions.setDefaultCompanyProfilePage("overview"))
+      }
+      navigate(`/companyProfile/${companyId}`)
     }
   }
 

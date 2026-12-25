@@ -2,7 +2,7 @@ const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
 const catchAsync = require("../utils/catchAsync");
 const ApiError = require("../utils/ApiError");
 
-exports.getAllPlans = catchAsync(async (req, res) => {
+exports.getAllPlans = catchAsync(async (req, res, next) => {
   const plans = await stripe.products.list();
   const prices = await stripe.prices.list();
 
@@ -26,7 +26,7 @@ exports.getAllPlans = catchAsync(async (req, res) => {
   });
 });
 
-exports.getPlan = catchAsync(async (req, res) => {
+exports.getPlan = catchAsync(async (req, res, next) => {
   const plan = await stripe.products.retrieve(req.params.id);
   const prices = await stripe.prices.list();
 
@@ -47,7 +47,7 @@ exports.getPlan = catchAsync(async (req, res) => {
   });
 });
 
-exports.createPlan = catchAsync(async (req, res) => {
+exports.createPlan = catchAsync(async (req, res, next) => {
   const {
     name,
     price,
@@ -83,7 +83,7 @@ exports.createPlan = catchAsync(async (req, res) => {
   });
 });
 
-exports.updatePlan = catchAsync(async (req, res) => {
+exports.updatePlan = catchAsync(async (req, res, next) => {
   const {
     name,
     price,
@@ -127,7 +127,7 @@ exports.updatePlan = catchAsync(async (req, res) => {
   });
 });
 
-exports.deletePlan = catchAsync(async (req, res) => {
+exports.deletePlan = catchAsync(async (req, res, next) => {
   const deleted = await stripe.products.del(req.params.id);
 
   res.status(204).json({

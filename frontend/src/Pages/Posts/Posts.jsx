@@ -51,6 +51,7 @@ const Posts = () => {
     content: "",
   });
   const [successResponse, setSuccessResponse] = useState(true);
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   const setGrid = () => {
     setGridView(true);
@@ -288,7 +289,13 @@ const Posts = () => {
       ) : (
         <Container fluid className="mb-5">
           <Row>
-            <Col sm={6} md={4} lg={3} className={styles.aside_container}>
+            <Col
+              xs={12}
+              lg={3}
+              className={`${styles.aside_container} ${
+                showMobileFilters ? styles.aside_open : ""
+              }`}
+            >
               <aside className={styles.job_filters}>
                 <Accordion alwaysOpen defaultActiveKey={["0"]}>
                   <FilterAccordion title="Filter by Title" eventKey="0">
@@ -620,7 +627,7 @@ const Posts = () => {
                 </Accordion>
               </aside>
             </Col>
-            <Col sm={6} md={8} lg={9}>
+            <Col xs={12} lg={9}>
               <section className={styles.job_posts}>
                 <Container>
                   <Row className="gy-3">
@@ -632,6 +639,13 @@ const Posts = () => {
                         isSearching={isSearching}
                       />
                     </div>
+                    <button
+                      type="button"
+                      className={styles.filter_toggle}
+                      onClick={() => setShowMobileFilters((open) => !open)}
+                    >
+                      {showMobileFilters ? "Hide Filters" : "Show Filters"}
+                    </button>
 
                     <GridButtons
                       isJobs={true}

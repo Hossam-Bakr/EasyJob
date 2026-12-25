@@ -2,6 +2,7 @@ const express = require("express");
 const passport = require("passport");
 
 const authController = require("../controllers/authController");
+const ApiError = require("../utils/ApiError");
 const {
   userSignupValidator,
   companySignupValidator,
@@ -37,9 +38,9 @@ router.get(
 router.get(
   "/google/callback",
   passport.authenticate("google", { failureRedirect: "/login/failed" }),
-  (req, res) => {
+  (req, res, next) => {
     if (req.user) {
-      res.redirect(process.env.CLIENT_URL);
+      res.redirect(process.env.CLIENT_URL || "http://localhost:3001");
     } else {
       return next(new ApiError("Not Authorized", 403));
     }

@@ -7,6 +7,7 @@ import { useSelector } from "react-redux";
 import Loading from "../../Components/Ui/Loading";
 import { useParams } from "react-router-dom";
 import { getIndustryName } from "../../Components/logic/Logic";
+import { getCompanyMediaUrl } from "../../util/apiConfig";
 
 const CompanyProfile = () => {
   const companyProfileData = useSelector((state) => state.profileInfo.data);
@@ -23,12 +24,12 @@ const CompanyProfile = () => {
 
   useEffect(() => {
     if (companyProfileData?.coverPhoto) {
-      const coverPhotoURL = `http://127.0.0.1:3000/companies/${companyProfileData.coverPhoto}`;
+      const coverPhotoURL = getCompanyMediaUrl(companyProfileData.coverPhoto);
       setProfileCover(coverPhotoURL);
     }
 
     if (companyProfileData?.logo) {
-      const logoURL = `http://127.0.0.1:3000/companies/${companyProfileData.logo}`;
+      const logoURL = getCompanyMediaUrl(companyProfileData.logo);
       setProfileLogo(logoURL);
     }
   }, [companyProfileData]);

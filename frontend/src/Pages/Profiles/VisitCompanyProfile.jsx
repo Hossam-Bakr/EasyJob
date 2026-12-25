@@ -8,6 +8,7 @@ import Loading from "../../Components/Ui/Loading";
 import { useParams } from "react-router-dom";
 import { getIndustryName } from "../../Components/logic/Logic";
 import fetchVisitProfileData from "../../Store/visitProfile-actions";
+import { getCompanyMediaUrl } from "../../util/apiConfig";
 
 const VisitCompanyProfile = () => {
     const currentIndustries = useSelector((state) => state.category.industries);
@@ -28,12 +29,12 @@ const VisitCompanyProfile = () => {
   
     useEffect(() => {
       if (visitProfileData?.coverPhoto) {
-        const coverPhotoURL = `http://127.0.0.1:3000/companies/${visitProfileData.coverPhoto}`;
+        const coverPhotoURL = getCompanyMediaUrl(visitProfileData.coverPhoto);
         setProfileCover(coverPhotoURL);
       }
   
       if (visitProfileData?.logo) {
-        const logoURL = `http://127.0.0.1:3000/companies/${visitProfileData.logo}`;
+        const logoURL = getCompanyMediaUrl(visitProfileData.logo);
         setProfileLogo(logoURL);
       }
     }, [visitProfileData]);

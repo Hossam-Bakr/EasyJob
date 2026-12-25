@@ -35,7 +35,7 @@ const Footer = () => {
                 <Link to={"/"} className={styles.footer_link}>Jobs in Egypt</Link>
                 <Link to={"/"} className={styles.footer_link}>Jobs in KSA</Link>
               </div>
-              <div className='ms-5'>
+              <div className={styles.links_col}>
                 <Link to={"/"} className={styles.footer_link}>Blog</Link>
                 <Link to={"/"} className={styles.footer_link}>About Us</Link>
                 <Link to={"/"} className={styles.footer_link}>Contact Us</Link>

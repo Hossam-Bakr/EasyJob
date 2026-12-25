@@ -20,6 +20,7 @@ import { getSavedJobsHandler } from "../../Store/savedJobs-actions";
 import { saveJobsHandler } from "../../util/Http";
 import { useNavigate } from "react-router-dom";
 import ConfirmModal from "./ConfirmModal";
+import { getCompanyMediaUrl } from "../../util/apiConfig";
 
 const JobPost = ({
   id,
@@ -107,7 +108,7 @@ const JobPost = ({
   useEffect(() => {
     setJobCompanyLogo(null);
     if (logo) {
-      const compLogo = `http://127.0.0.1:3000/companies/${logo}`;
+      const compLogo = getCompanyMediaUrl(logo);
       setJobCompanyLogo(compLogo);
     }
   }, [logo]);

@@ -24,6 +24,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getPackages } from "../../util/Http";
 import axios from "axios";
 import FloatingPopup from "../../Components/Ui/FloatingPopup";
+import { API_BASE_URL, getClientUrl } from "../../util/apiConfig";
 
 const CompanyPricing = () => {
 
@@ -81,11 +82,11 @@ const CompanyPricing = () => {
         }
         let formData={
           priceId: priceId,
-          successUrl: `http://127.0.0.1:3001/PaymentSuccessful`,
-          cancelUrl: "http://127.0.0.1:3001/packages"
+          successUrl: getClientUrl("/PaymentSuccessful"),
+          cancelUrl: getClientUrl("/packages")
         }
         if(priceId){
-          let response = await axios.post(`${process.env.REACT_APP_Base_API_URl}subscriptions`,formData, {
+          let response = await axios.post(`${API_BASE_URL}subscriptions`,formData, {
             headers: {
               Authorization: `Bearer ${token}`,
             },

@@ -32,6 +32,7 @@ const Companies = () => {
 
   const [isSearching, setIsSearching] = useState(false);
   const [searchFilter, setSearchFilter] = useState("");
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   const currentIndustries = useSelector((state) => state.category.industries);
 
@@ -158,7 +159,13 @@ const Companies = () => {
   return (
     <Container fluid className="mb-5">
       <Row>
-        <Col sm={6} md={4} lg={3} className={styles.aside_container}>
+        <Col
+          xs={12}
+          lg={3}
+          className={`${styles.aside_container} ${
+            showMobileFilters ? styles.aside_open : ""
+          }`}
+        >
           <aside className={styles.job_filters}>
             <div className="d-flex align-items-center">
               <h2>Filters</h2>
@@ -355,7 +362,7 @@ const Companies = () => {
             </Accordion>
           </aside>
         </Col>
-        <Col sm={6} md={8} lg={9}>
+        <Col xs={12} lg={9}>
           <section className={styles.job_posts}>
             <Container>
               <Row>
@@ -367,6 +374,13 @@ const Companies = () => {
                     isSearching={isSearching}
                   />
                 </div>
+                <button
+                  type="button"
+                  className={styles.filter_toggle}
+                  onClick={() => setShowMobileFilters((open) => !open)}
+                >
+                  {showMobileFilters ? "Hide Filters" : "Show Filters"}
+                </button>
 
                 <GridButtons setGrid={setGrid} setList={setList} />
                 {isFetching ? (

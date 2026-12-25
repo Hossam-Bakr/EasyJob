@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from "react-redux";
 import Loading from "../../Components/Ui/Loading";
 import { useParams } from "react-router-dom";
 import fetchVisitProfileData from "../../Store/visitProfile-actions";
+import { getUserMediaUrl } from "../../util/apiConfig";
 
 const VisiteEmployeeProfile = () => {
     // userProfile
@@ -26,12 +27,12 @@ const VisiteEmployeeProfile = () => {
 
     useEffect(() => {
       if (visitProfileData?.userProfile?.coverPhoto) {
-        const coverPhotoURL = `http://127.0.0.1:3000/users/${visitProfileData?.userProfile?.coverPhoto}`;
+        const coverPhotoURL = getUserMediaUrl(visitProfileData?.userProfile?.coverPhoto);
         setProfileCover(coverPhotoURL);
       }
   
       if (visitProfileData?.userProfile?.avatar) {
-        const avatarURL = `http://127.0.0.1:3000/users/${visitProfileData?.userProfile?.avatar}`;
+        const avatarURL = getUserMediaUrl(visitProfileData?.userProfile?.avatar);
         setProfileAvatar(avatarURL);
       }
     }, [visitProfileData]);

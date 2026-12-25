@@ -56,5 +56,10 @@
 @media screen and (max-width:900px) {
     .main_container .FormContainer{
         width: 95%;
+        padding: 1rem;
+    }
+    .main_container .mainHeader{
+        font-size: 1.4rem;
+        padding-inline: 0.75rem;
     }
 }

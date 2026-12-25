@@ -34,6 +34,27 @@
 .footer_link:hover{
     text-decoration: underline !important;
 }
+.links_col{
+    margin-left: 3rem;
+}
+
+@media screen and (max-width:767px) {
+    .footer{
+        padding-top: 1.5rem;
+        padding-bottom: 2rem;
+    }
+    .footer_logo,
+    .footer_head{
+        padding-top: 1rem;
+    }
+    .links_Box{
+        flex-wrap: wrap;
+        gap: 1.5rem;
+    }
+    .links_col{
+        margin-left: 0;
+    }
+}
 
 .footer_icons{
     padding-bottom: 1rem;

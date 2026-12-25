@@ -11,6 +11,7 @@ import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
 import FloatingPopup from "../Ui/FloatingPopup";
 import fetchProfileData from "../../Store/profileInfo-actions";
+import { API_BASE_URL, getUserMediaUrl } from "../../util/apiConfig";
 
 const UserMedia = ({ gender, cover }) => {
   const [modalShow, setModalShow] = useState(false);
@@ -76,11 +77,11 @@ const UserMedia = ({ gender, cover }) => {
 
   useEffect(() => {
     if (userProfileData?.coverPhoto) {
-      const profileCoverURL = `http://127.0.0.1:3000/users/${userProfileData.coverPhoto}`;
+      const profileCoverURL = getUserMediaUrl(userProfileData.coverPhoto);
       setProfileCover(profileCoverURL);
     }
     if (userProfileData?.avatar) {
-      const profileAvatarUrl = `http://127.0.0.1:3000/users/${userProfileData.avatar}`;
+      const profileAvatarUrl = getUserMediaUrl(userProfileData.avatar);
       setProfileAvatar(profileAvatarUrl);
     }
   }, [userProfileData]);
@@ -94,7 +95,7 @@ const UserMedia = ({ gender, cover }) => {
       setIsLoading(true);
       try {
         const response = await axios.patch(
-          "http://127.0.0.1:3000/api/v1/users/profile/media",
+          `${API_BASE_URL}users/profile/media`,
           formData,
           {
             headers: {
